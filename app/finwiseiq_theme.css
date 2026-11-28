@@ -10,6 +10,7 @@
   --fw-gold: #f8c56a;
   --fw-border: rgba(152, 195, 215, 0.2);
   max-width: 100% !important;
+  width: 100% !important; /* without this the page shrinks to its content until a long reply arrives */
   min-height: 100vh;
   margin: 0 auto !important;
   padding: 24px clamp(16px, 4.5vw, 76px) 44px !important;

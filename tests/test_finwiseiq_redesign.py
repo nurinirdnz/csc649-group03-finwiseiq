@@ -344,3 +344,29 @@ def test_accessible_reduced_motion_css():
     css = CSS_FILE.read_text(encoding="utf-8")
     assert "prefers-reduced-motion" in css
     assert "@media (max-width:700px)" in css
+
+
+# --- Greetings written in other ways (live test, 29 Nov: "yoo hello" got the fallback) ---
+import pytest as _pytest
+from app import finwiseiq_redesign as _fw
+
+
+@_pytest.mark.parametrize("message, expected", [
+    ("yoo hello", _fw.ENGLISH_GREETING),
+    ("hey there!", _fw.ENGLISH_GREETING),
+    ("hiii", _fw.ENGLISH_GREETING),
+    ("Good morning", _fw.ENGLISH_GREETING),
+    ("hai semua", None),
+    ("hye", _fw.MALAY_GREETING),
+    ("salam semua", None),
+    ("assalamualaikum bot", _fw.SALAM_GREETING),
+    ("good", None),
+    ("hello what is murabahah", None),
+])
+def test_greetings_written_in_other_ways(message, expected):
+    assert _fw._greeting_reply(message) == expected
+
+
+def test_page_fills_the_window_from_the_start():
+    css = _fw.CSS_FILE.read_text(encoding="utf-8")
+    assert "width: 100% !important;" in css

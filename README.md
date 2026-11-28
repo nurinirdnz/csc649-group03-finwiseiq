@@ -215,11 +215,24 @@ Steps 1–6, 8 and 9 follow the lecturer's baseline example. Step 7 and the sour
 
 ### Conversation memory and small talk (KAN-47)
 
-Before retrieval, `process_question()` handles two extra cases, and it also picks the language of the out-of-scope message:
+Not every message is a finance question. `process_question()` checks what kind of message it is first, and only real questions are searched and sent to OpenAI.
 
-- **Small talk.** Messages such as "oh ok", "oo macam tu", "hmm", "thanks", "terima kasih" or "bye" get a friendly reply from `small_talk_reply()` without retrieval or an OpenAI call. A message counts as small talk only if the **whole** message is one of the listed English or Malay phrases, so "ok what is ijarah?" is still treated as a question. Thinking sounds of any length ("hmmm", "umm") are recognised with a regular expression, also when mixed with small talk ("hm ok"). Words used in both languages ("ok", "hmm", "tq", "bye") are answered in Malay if the user's last real message contained common Malay words (`conversation_is_malay()`, a rule-based check).
-- **Follow-ups.** The topic is the user's last question that received a real answer (a reply with sources), so small talk and refused questions never replace it. A pure follow-up ("tell me more", "terangkan lagi") or a question that refers back ("How is it different from ijarah?") is searched together with that topic. Only then are the last six messages (each cut to 500 characters, sources removed) sent to OpenAI under "CONVERSATION SO FAR". New questions are sent on their own.
-- **Malay out-of-scope message.** If nothing passes the threshold and the question contains common Malay words (including short forms such as "mcm", "nak", "dlm"), the fallback is shown in Malay (`FALLBACK_MESSAGE_MS`) and suggests asking in English for better results. OpenAI is still not called.
+| Message type | Example | What the chatbot does | Function |
+|---|---|---|---|
+| **Small talk** | "oh ok", "hmm", "thanks", "terima kasih", "bye" | Friendly reply. No search, no OpenAI call | `small_talk_reply()` |
+| **Surprise** | "oh really", "ye ke" | "Yes, really! 😊 Would you like me to explain further?" | `small_talk_reply()` |
+| **Feelings** *(added 29 Nov)* | "this bot is useless", "wow this is really helpful!!", "I'm so confused" | Apologises, thanks the user, or offers support. No OpenAI call | `emotion_reply()` |
+| **Follow-up** | "tell me more", "then?", "pastu?", "How is it different from ijarah?", "How is the profit calculated?" | Searches together with the **previous question**, and sends the last 6 messages to OpenAI | `needs_earlier_topic()` |
+| **New question** | "What is ijarah?" | Searched and sent on its own, without the earlier chat | |
+| **Off-topic** | "How do I cook nasi lemak?" | "Sorry, I can only answer questions about…". No OpenAI call | |
+
+Extra rules:
+
+- **Language.** Small talk and the off-topic message are in Malay if the user writes in Malay ("terang pasal…", "nak", "mcm") **or** the chatbot's last answer was in Malay. Otherwise they are in English.
+- **Topic.** The "previous question" is the last question that got a real answer with sources, so "hmm", "thanks" or a refused question never replaces it.
+- **Matching sources** *(added 29 Nov)*. The search model thinks look-alike names such as **murabahah** and **mudarabah** are similar. If the question names a contract, only sources about that contract are kept (`keep_matching_sources()`).
+- **Search again by term** *(added 29 Nov)*. "kalau camtu, pasal riba" scores too low because of the extra words, so if nothing is found the chatbot searches again with "What is riba?".
+- **Empathy in answers** *(added 29 Nov)*. For real questions such as "I'm worried my financing isn't halal…", the system prompt asks the model to start with one short, kind sentence ("That's a common concern."), then answer.
 
 The memory exists only inside the open chat. Nothing is saved after the page is closed or **Clear** is pressed.
 
@@ -489,15 +502,15 @@ csc649-group03-finwiseiq/
 
 ### Automated tests
 
-The test suite has **108 tests** and runs without an API key. The tests mock OpenAI calls and backend calls where needed.
+The test suite has **147 tests** and runs without an API key. The tests mock OpenAI calls and backend calls where needed.
 
 | File                      | Tests | What is checked                                                                                                                                                     |
 | ------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `tests/test_retrieval.py` | 5     | Dataset loads with all columns; a missing column raises an error; relevant questions return sorted matches; off-topic and empty questions return nothing            |
 | `tests/test_model.py`     | 15    | Context-grounded generation; input validation; timeout, authentication, rate-limit, connection and other API errors; key redaction in logs; empty responses; Malay queries and refusals |
-| `tests/test_pipeline.py`  | 43    | Input validation, retrieval and citations, off-topic fallback, API error handling, follow-up retrieval, topic kept after small talk, small-talk replies in English and Malay, Malay/English off-topic fallback, and history limits |
+| `tests/test_pipeline.py`  | 71    | Input validation, retrieval and citations, off-topic fallback, API error handling, follow-up retrieval (including detail and "keep going" follow-ups), topic kept after small talk, small-talk and surprise replies in English and Malay, empathy replies, look-alike sources dropped, a second search by term name ("pasal riba"), Malay/English off-topic fallback, and history limits |
 | `tests/test_interface.py` | 13    | Input validation, response display, Gradio history forwarding, local greetings, backend exceptions, and invalid replies |
-| `tests/test_finwiseiq_redesign.py` | 32 | Branded UI response rendering, question shown while the answer loads, welcome message, local greetings, repeated blank-input handling, Clear, suggested questions, assets, mobile layout, and reduced motion |
+| `tests/test_finwiseiq_redesign.py` | 43 | Branded UI response rendering, question shown while the answer loads, welcome message, local greetings (including "yoo hello" and "hiii"), full-width page, repeated blank-input handling, Clear, suggested questions, assets, mobile layout, and reduced motion |
 
 Run them from the project folder.
 
@@ -571,7 +584,24 @@ The two partial answers were T13 and T14. In both, the missing detail (the 2019 
 
 **Generation-only evaluation** (24 November 2026, KAN-37, [docs/generation_evaluation.md](docs/generation_evaluation.md), reproduce with `python -m tests.evaluate_generation`): `generate_answer()` was tested on its own, with the expected rows supplied directly and, for T16–T20, the threshold bypassed. Correctness 13 / 15 (2 partial, T13 and T14), faithfulness 20 / 20, refusal 5 / 5 (the system prompt refused every out-of-scope question even when OpenAI was called), usefulness 20 / 20.
 
-**Chatbot test cases** (KAN-43, [docs/chatbot_test_cases.md](docs/chatbot_test_cases.md)): the Week 9 test plan covering intent recognition, response relevance, context retention, sentiment handling, task completion and user experience, with a summary table and the failed cases found. 25 of 32 cases passed (78.1%): intent accuracy 85.7%, context retention 12 / 12, sentiment handling 10 / 12 and task completion 60.0%. Four failure patterns are explained with possible fixes (one already fixed in KAN-47). The UX peer-review ratings are still being collected.
+**Chatbot test cases** (KAN-43, [docs/chatbot_test_cases.md](docs/chatbot_test_cases.md)): the Week 9 test plan.
+
+- **Test cases (28 Nov):** 25 of 32 passed (**78.1%**).
+  - Intent accuracy: 85.7%
+  - Context retention: 12 / 12
+  - Sentiment handling: 10 / 12
+  - Task completion: 60.0%
+- **Failed cases:** four patterns (F1–F4), each with its cause:
+  - F1 and F3 are fixed.
+  - F2 (Malay wording) is partly fixed.
+  - F4 (missing knowledge-base rows, for example zakat) is still open.
+- **UX peer review:** average **4.59 / 5**, from two outside testers (from two other groups) and two team members.
+
+  | | Ease of use | Clarity | Tone | Empathy | Engagement | Flow | Comfort | Speed | Trust | Overall |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | Average | 5.00 | 4.75 | 4.75 | **3.75** | 4.75 | **4.25** | 4.75 | 4.75 | 4.50 | 4.67 |
+
+- **Improvements after the review (29 Nov):** empathy and flow scored lowest, so 11 fixes were made: better follow-ups, empathy replies, look-alike sources removed, better Malay handling, more greetings and a full-width layout. Each fix has a before/after screenshot or an automated test. See [Improvements after the UX peer review](docs/chatbot_test_cases.md#improvements-after-the-ux-peer-review).
 
 ---
 

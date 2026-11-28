@@ -1,7 +1,7 @@
 # Chatbot Test Cases (Week 9)
 
 **Project:** FinWiseIQ — CSC649 Group 03
-**Status:** all test cases run, 28 November 2026. Only the UX ratings (Section 6) are still pending.
+**Status:** all test cases run and UX ratings collected, 28 November 2026. Fixes from the UX peer review added on 29 November 2026 (see [Improvements after the UX peer review](#improvements-after-the-ux-peer-review)).
 
 This document tests FinWiseIQ as a chatbot, using the six test types from the Week 9 brief: intent recognition, response relevance, context retention, sentiment handling, task completion and user-experience (UX) peer review. It builds on the earlier evaluations instead of repeating them:
 
@@ -42,7 +42,7 @@ This document tests FinWiseIQ as a chatbot, using the six test types from the We
 | Context retention | Nurin Irdina |
 | Sentiment handling | Nurisha Adilla |
 | Task completion | Syafiqah Wahidah |
-| UX peer review | One student from another group plus all four members (collected by Siti Nasyitah) |
+| UX peer review | Two outside testers (one from each of two other groups) and two team members |
 
 ---
 
@@ -122,35 +122,45 @@ Can a user complete a realistic goal with the chatbot?
 
 ### UX peer review
 
-Each reviewer uses the running app for about 5 minutes, asking their own questions (including a follow-up and an off-topic question), then **rates it 1–5** (1 = very poor, 5 = excellent). Rate honestly and add a short comment for any score of 3 or below.
+Each reviewer used the running app for about 5 minutes, asking their own questions (including a follow-up and an off-topic question), then **rated it 1–5** (1 = very poor, 5 = excellent).
 
-The **outside tester** is a student from another CSC649 group, so at least one rating comes from someone who did not build the chatbot.
+Four reviewers took part (28 November 2026):
 
-| Criterion | Outside tester | Nurin | Wahidah | Nasyitah | Nurisha | Average |
-|---|---|---|---|---|---|---|
-| Ease of use | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | |
-| Clarity of answers | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | |
-| Tone and friendliness | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | |
-| Empathy (feels understood and supported) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | |
-| Engagement | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | |
-| Flow smoothness (natural conversation, follow-ups) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | |
-| User comfort | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | |
-| Response speed | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | |
-| Trust (sources shown, honest refusals) | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | |
-| **Overall satisfaction** | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | |
-| **Reviewer average** | | | | | | **UX average: ⏳** |
+- **Two outside testers**, one representative each from two other CSC649 groups, through the Google Form "FinWiseIQ UX Peer Review"
+- **Two Group 03 members**: team member A rated before the 29 November fixes
 
-**How to calculate:** *Average* (last column) is the mean of each row. *Reviewer average* is the mean of each column. The **UX average** is the mean of all filled-in scores, out of 5.
+| Criterion | Outside tester 1 | Outside tester 2 | Team member A | Team member B | Average |
+|---|---|---|---|---|---|
+| Ease of use | 5 | 5 | 5 | 5 | 5.00 |
+| Clarity of answers | 5 | 5 | 4 | 5 | 4.75 |
+| Tone and friendliness | 5 | 5 | 4 | 5 | 4.75 |
+| Empathy (feels understood and supported) | 3 | 5 | 3 | 4 | **3.75** |
+| Engagement | 5 | 5 | 4 | 5 | 4.75 |
+| Flow smoothness (natural conversation, follow-ups) | 5 | 5 | 2 | 5 | **4.25** |
+| User comfort | 5 | 5 | 4 | 5 | 4.75 |
+| Response speed | 5 | 5 | 5 | 4 | 4.75 |
+| Trust (sources shown, honest refusals) | 5 | 5 | 3 | 5 | 4.50 |
+| **Overall satisfaction** | 4 | 5 | not rated | 5 | 4.67 |
+| **Reviewer average** | 4.70 | 5.00 | 3.78 | 4.80 | **UX average: 4.59 / 5** |
 
-**Comments:**
+**How to calculate:**
+- *Average* (last column) is the mean of each row.
+- *Reviewer average* is the mean of each column.
+- The **UX average** is the mean of all 39 filled-in scores: 179 ÷ 39 = **4.59 / 5**.
+- Outside testers only: 97 ÷ 20 = **4.85**. Team members only: 82 ÷ 19 = **4.32**.
 
-- Outside tester (name and group): ⏳
-- Nurin: ⏳
-- Wahidah: ⏳
-- Nasyitah: ⏳
-- Nurisha: ⏳
+**Reviewers and comments:**
 
-**Limitation:** four of the five reviewers are the developers, so their scores may be biased. The outside tester's scores are reported separately in the table so they can be compared.
+- **Outside tester 1:** Aina Qistina binti Asqolani, SAND group (agreed to be named). No comment.
+- **Outside tester 2:** Student, Health and Wellness group (asked not to be named). No comment.
+- **Team member A:**
+  - "Tak ingat apa yang kita tanya sebelum tu, macam follow-up question." (It doesn't remember the earlier question, for example in follow-ups.)
+  - "Source list sometimes letak unrelated docs (e.g. tanya murabahah, tapi dia letak mudarabah)." (The source list sometimes shows unrelated documents.)
+- **Team member B:** "The interface is easy to navigate, but Malay follow-up responses could be improved."
+
+**What the ratings show:** ease of use scored highest (5.00). **Empathy (3.75)** and **flow (4.25)** scored lowest, matching the team comments about follow-ups and the earlier failed cases SE3 and SE6. These led to the fixes in [Improvements after the UX peer review](#improvements-after-the-ux-peer-review).
+
+**Limitation:** two of the four reviewers are developers, so their scores may be biased. Outside and team scores are reported separately above so they can be compared. Only one person per outside group rated the app, so the sample is small.
 
 ---
 
@@ -163,8 +173,8 @@ The **outside tester** is a student from another CSC649 group, so at least one r
 | Context retention | 2 sequences | 6 sequences | 6 | 0 | 0 | 0 |
 | Sentiment handling | 2 | 6 | 4 | 0 | 2 | 0 |
 | Task completion | 2 | 5 | 3 | 0 | 2 | 0 |
-| User experience | 1 | 1 scenario + rating review | 1 | 0 | 0 | rating review |
-| **Total** | | **32 cases + 1 rating review** | **25** | **2** | **5** | **rating review** |
+| User experience | 1 | 1 scenario + rating review (4 reviewers) | 1 | 0 | 0 | 0 |
+| **Total** | | **32 cases + 1 rating review** | **25** | **2** | **5** | **0** |
 
 ### Metrics
 
@@ -175,7 +185,7 @@ The **outside tester** is a student from another CSC649 group, so at least one r
 | Context retention score | Sum of 0–2 scores ÷ (2 × flows) | S1 2, S2 2, S3 2, S4 2, S5 2, S6 2 → **12 / 12** |
 | Sentiment handling score | Sum of 0–2 scores ÷ (2 × cases) | SE1 2, SE2 2, SE3 1, SE4 2, SE5 2, SE6 1 → **10 / 12**. SE3 and SE6 score 1 because the fallback is polite but ignores the user's emotion |
 | Task completion rate | Tasks completed ÷ tasks attempted × 100 | 3 / 5 = **60.0%** (TC3 and TC5 failed) |
-| UX average (1–5) | Mean of all UX scores | **⏳** pending |
+| UX average (1–5) | Mean of all UX scores | 179 / 39 = **4.59** (outside testers 4.85, team 4.32) |
 | Overall pass rate | Passed ÷ cases × 100 | 25 / 32 = **78.1%** (partial counted as not passed) |
 
 ### Overall chatbot score summary
@@ -187,14 +197,14 @@ The **outside tester** is a student from another CSC649 group, so at least one r
 | Context retention | 12 / 12 | Topic kept across follow-ups, small talk and Malay after the KAN-47 fix |
 | Sentiment handling | 10 / 12 | Confused and frustrated *questions* get calm, simple answers; emotional messages with no question get the fallback |
 | Task completion | 60.0% | Single-fact tasks completed; a Malay task and a structured-list task did not |
-| UX | Scenario passed; rating ⏳ | Beginner-friendly answer without jargon |
+| UX | Scenario passed; rating **4.59 / 5** | Highest: ease of use (5.00). Lowest: empathy (3.75) and flow (4.25), fixed on 29 Nov |
 | **Overall** | **25 / 32 = 78.1%** | Failures fall into three patterns: Malay-only wording (F2), emotional messages with no question (F3) and gaps in the knowledge base (F4) |
 
 Off-topic messages (I2, I5, R6) were refused without calling OpenAI. When information was missing (R5, TC5), the chatbot said so instead of inventing an answer.
 
 These figures cover only the 32 cases in this document. Answer accuracy across the full test set is in [end_to_end_evaluation.md](end_to_end_evaluation.md): correctness 13 / 15, faithfulness 17 / 17, refusal 5 / 5, usefulness 20 / 20.
 
-**Update when the UX ratings are in:** fill in the UX average in both tables above.
+The pass rates above are from the 28 November runs, **before** the 29 November fixes. They are kept as measured; the fixes are listed separately below.
 
 ---
 
@@ -209,25 +219,29 @@ These figures cover only the 32 cases in this document. Answer accuracy across t
   - Small talk such as "oh ok", "hmm" or "thanks" now gets a friendly reply instead of the fallback.
 - **Status:** ✅ fixed and covered by automated tests.
 
-### F2. Malay questions in Malay wording fail retrieval (I6, TC3, partly R4): open
+### F2. Malay questions in Malay wording fail retrieval (I6, TC3, partly R4): partly fixed
 
 - **What happened:**
   - "Apa itu usaha wajar pelanggan?" (customer due diligence) matched the Ijarah row.
   - "mcm mana nak simpan duit dlm shariah-compliant way?" found nothing.
-  - "Apa itu murabahah?" ranked Mudarabah first.
+  - "Apa itu murabahah?" ranked Mudarabah first. *(Fixed on 29 Nov: sources about a different contract are now dropped. See below.)*
 - **Cause:** the dataset is in English and `all-MiniLM-L6-v2` is an English model. Malay questions only match when the key term is the same in both languages ("Apa itu takaful?").
 - **Mitigation so far:** when a Malay question finds nothing, the chatbot shows the out-of-scope message in Malay and suggests asking in English.
+- **Improved on 29 Nov:**
+  - Sources about a look-alike contract are dropped (fix #3).
+  - A Malay question that names a term ("kalau camtu, pasal riba") is searched again as "What is riba?" (fix #10).
+  - More Malay words are recognised for the Malay fallback (fix #11).
 - **Not fixed:** a Malay question that matches the *wrong* row (I6) still reaches OpenAI with the wrong context.
 - **Possible fix (future work):** a multilingual embedding model, or Malay versions of the dataset questions, followed by re-calibrating the threshold.
 
-### F3. Emotional messages with no question get the fallback (SE3, SE6): open
+### F3. Emotional messages with no question get the fallback (SE3, SE6): fixed
 
 - **What happened:**
   - "This bot is useless" got the standard out-of-scope fallback, which reads as cold to an annoyed user.
   - "Wow this is really helpful!!" got the same fallback, telling a happy user to rephrase.
 - **Cause:** the chatbot has no sentiment detection. Small talk is matched against a fixed list of short phrases: "thanks" is on the list (SE4 passed), but longer praise or complaints are not. These messages have no finance content, so nothing passes the threshold.
-- **Possible fix:** add common praise and frustration phrases (for example "helpful", "great", "useless") to the small-talk handling, with replies such as "Glad it helped! 😊 Anything else you'd like to know?" and "Sorry this hasn't been helpful. Could you tell me which Islamic finance or compliance topic you're looking for?"
-- **Status:** open; not planned before submission.
+- **Fix (29 Nov, after the UX peer review):** `emotion_reply()` in `src/pipeline.py` now recognises praise, frustration and worry words in English and Malay, and replies warmly instead of showing the fallback.
+- **Status:** ✅ fixed, covered by automated tests and retested live on 29 Nov ([SE3_after_fix](screenshots/chatbot_test_evidence/SE3_after_fix.png), [SE6_after_fix](screenshots/chatbot_test_evidence/SE6_after_fix.png)). SE3 and SE6 keep their 28 Nov scores above, because those were the measured results.
 
 ### F4. Gaps in the knowledge base give incomplete answers (TC5, R5): open
 
@@ -238,3 +252,40 @@ These figures cover only the 32 cases in this document. Answer accuracy across t
 - **Good behaviour:** in both cases the chatbot said the information was not available instead of inventing it, as the system prompt requires.
 - **Possible fix:** add Q&A rows for common "list the requirements" questions (Murabahah contract requirements, KYC/CDD steps), with sources from the BNM policy documents.
 - **Status:** open; not planned before submission.
+
+---
+
+## Improvements after the UX peer review
+
+**Date:** 29 November 2026. **Why:** empathy (3.75) and flow (4.25) were the lowest UX scores, and the reviewers' comments pointed to follow-ups and unrelated sources. More gaps were found while testing the fixes in the app.
+
+| # | Problem | Found by | Fix | File | Evidence |
+|---|---|---|---|---|---|
+| 1 | A detail follow-up such as "How is the profit calculated?" lost the earlier topic and got the fallback | Team member A | Detail words (profit, conditions, syarat…) now search together with the previous question | `src/pipeline.py` | Auto test |
+| 2 | "then?" got the fallback | Live testing | Added "keep going" words (then, next, go on, pastu, lepas tu…) | `src/pipeline.py` | Before: [fix2](screenshots/chatbot_test_evidence/fix2_then_before.png), after: [fix2](screenshots/chatbot_test_evidence/fix2_then_after.png) |
+| 3 | "What is murabahah?" also listed the **Mudarabah** document, ranked first in Malay | Team member A, F2 | When the question names a contract, only sources about that contract are kept, with other spellings matched (musharakah = musyarakah) | `src/pipeline.py` | Routing check (below) |
+| 4 | Praise and frustration got the cold fallback (SE3, SE6) | Empathy score, F3 | Warm or apologetic replies in English and Malay; worry or confusion with nothing to look up gets a supportive reply | `src/pipeline.py` | After: [SE3](screenshots/chatbot_test_evidence/SE3_after_fix.png), [SE6](screenshots/chatbot_test_evidence/SE6_after_fix.png) |
+| 5 | Worried or confused questions got no acknowledgement | Empathy score | The system prompt now tells the model to acknowledge the feeling in one short sentence, then answer. The tone changed from "neutral" to "warm" | `src/prompt.py` | After: [fix5](screenshots/chatbot_test_evidence/fix5_prompt_empathy_after.png) |
+| 6 | "oh really" got the fallback | Live testing | Friendly reply for surprise words (really, ye ke, betul ke…) | `src/pipeline.py` | After: [fix6](screenshots/chatbot_test_evidence/fix6_surprise_after.png) |
+| 7 | "oo" got an English reply after a Malay answer | Team member B, live testing | Small talk also follows the language of the chatbot's last answer | `src/pipeline.py` | Before: [fix7](screenshots/chatbot_test_evidence/fix7_language_before.png), after: [fix7](screenshots/chatbot_test_evidence/fix7_language_after.png) |
+| 8 | "yoo hello" got the fallback | Live testing | Greetings are matched word by word (yoo hello, hey there, hiii) | `app/finwiseiq_redesign.py` | Before: [fix8](screenshots/chatbot_test_evidence/fix8_greeting_before.png), after: [fix8](screenshots/chatbot_test_evidence/fix8_9_greeting_layout_after.png) |
+| 9 | Empty space on the left of the page until the first long reply | Live testing | The page now always fills the window width | `app/finwiseiq_theme.css` | Before: [fix9](screenshots/chatbot_test_evidence/fix9_layout_before.png), after: [fix9](screenshots/chatbot_test_evidence/fix8_9_greeting_layout_after.png) |
+| 10 | "kalau camtu, pasal riba" got the fallback, although the dataset has a riba row (the extra Malay words lowered the match score) | Live testing | If nothing is found but the question names a term (riba, murabahah…), the chatbot searches again with "What is riba?" | `src/pipeline.py` | Auto test, routing check |
+| 11 | "terang pasal zakat" got the out-of-scope message in **English** | Live testing | Added more Malay words (terang, pasal, kalau, camtu…) so the message is shown in Malay | `src/pipeline.py` | Auto test, routing check |
+
+**Checked with real retrieval** (OpenAI replaced by a stub):
+- "What is murabahah?" and "Apa itu murabahah?" now list only Murabahah sources.
+- "what is tawarruq" no longer lists a takaful source.
+- "what is musharakah" now finds the Musyarakah document.
+- "How is the profit calculated?" after a murabahah question now finds the murabahah rows.
+
+**Live retest after the fixes (29 Nov, real OpenAI API):**
+- SE3 "THIS BOT IS USELESS" now gets an apology and an offer to help: [SE3_after_fix](screenshots/chatbot_test_evidence/SE3_after_fix.png).
+- SE6 "WOW THIS IS REALLY HELPFUL" now gets a warm reply: [SE6_after_fix](screenshots/chatbot_test_evidence/SE6_after_fix.png). The reply is in Malay because the chatbot's previous answer was in Malay (fix #7).
+- Prompt change (#5): "I'm worried my car financing isn't halal. What is murabahah?" starts with "That's a common concern.", explains murabahah with sources, and still declines to rule on the user's own financing, as the system prompt requires: [fix5](screenshots/chatbot_test_evidence/fix5_prompt_empathy_after.png).
+
+**Automated tests:** 39 new tests; the full suite has **147 tests, all passing**.
+
+**Still open:**
+- "hmm idk" still gets the fallback ([open_hmm_idk](screenshots/chatbot_test_evidence/open_hmm_idk.png)). It is a known gap, not fixed before submission.
+- F2 (Malay-only wording) and F4 (knowledge-base gaps) are unchanged. For example, the dataset has no zakat rows, so "terang pasal zakat" is correctly declined (now in Malay).
