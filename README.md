@@ -223,8 +223,8 @@ Not every message is a finance question. `process_question()` checks what kind o
 | **Surprise** | "oh really", "ye ke" | "Yes, really! 😊 Would you like me to explain further?" | `small_talk_reply()` |
 | **Feelings** *(added 29 Nov)* | "this bot is useless", "wow this is really helpful!!", "I'm so confused" | Apologises, thanks the user, or offers support. No OpenAI call | `emotion_reply()` |
 | **Follow-up** | "tell me more", "then?", "pastu?", "How is it different from ijarah?", "How is the profit calculated?" | Searches together with the **previous question**, and sends the last 6 messages to OpenAI | `needs_earlier_topic()` |
-| **New question** | "What is ijarah?" | Searched and sent on its own, without the earlier chat | |
-| **Off-topic** | "How do I cook nasi lemak?" | "Sorry, I can only answer questions about…". No OpenAI call | |
+| **New question** | "What is ijarah?" | Searched and sent on its own, without the earlier chat | `retrieve_context()` |
+| **Off-topic** | "How do I cook nasi lemak?" | "Sorry, I can only answer questions about…". No OpenAI call | `FALLBACK_MESSAGE` (English) or `FALLBACK_MESSAGE_MS` (Malay) |
 
 Extra rules:
 
