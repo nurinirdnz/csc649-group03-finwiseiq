@@ -586,10 +586,10 @@ The two partial answers were T13 and T14. In both, the missing detail (the 2019 
 
 **Chatbot test cases** (KAN-43, [docs/chatbot_test_cases.md](docs/chatbot_test_cases.md)): the Week 9 test plan.
 
-- **Test cases (28 Nov):** 25 of 32 passed (**78.1%**).
+- **Test cases:** 25 of 32 passed on the first test (**78.1%**, 28 Nov), and **28 of 32 (87.5%)** after the 29 Nov fixes.
   - Intent accuracy: 85.7%
   - Context retention: 12 / 12
-  - Sentiment handling: 10 / 12
+  - Sentiment handling: 10 / 12 (12 / 12 after the fixes)
   - Task completion: 60.0% (80.0% on the 29 Nov retest, after TC5 passed)
 - **Failed cases:** four patterns (F1–F4), each with its cause:
   - F1 and F3 are fixed.

@@ -183,10 +183,10 @@ Four reviewers took part (28 November 2026):
 | Intent accuracy | Correct intents ÷ intent cases × 100 | 6 / 7 = **85.7%** (I6 failed) |
 | Response relevance | Fully relevant ÷ relevance cases × 100 | 5 / 7 = **71.4%** fully relevant. R4 and R5 are partial: R4 found the right rows at ranks 2 and 3; R5 understood the question but the answer was incomplete. No answer was off-topic |
 | Context retention score | Sum of 0–2 scores ÷ (2 × flows) | S1 2, S2 2, S3 2, S4 2, S5 2, S6 2 → **12 / 12** |
-| Sentiment handling score | Sum of 0–2 scores ÷ (2 × cases) | SE1 2, SE2 2, SE3 1, SE4 2, SE5 2, SE6 1 → **10 / 12**. SE3 and SE6 score 1 because the fallback is polite but ignores the user's emotion |
+| Sentiment handling score | Sum of 0–2 scores ÷ (2 × cases) | SE1 2, SE2 2, SE3 1, SE4 2, SE5 2, SE6 1 → **10 / 12**. SE3 and SE6 score 1 because the fallback is polite but ignores the user's emotion. Retest after the 29 Nov fixes: SE3 and SE6 score 2 → **12 / 12** |
 | Task completion rate | Tasks completed ÷ tasks attempted × 100 | 3 / 5 = **60.0%** (TC3 and TC5 failed). Retest after the 29 Nov fixes: 4 / 5 = **80.0%** (TC5 passed; TC3 still fails) |
 | UX average (1–5) | Mean of all UX scores | 179 / 39 = **4.59** (outside testers 4.85, team 4.32) |
-| Overall pass rate | Passed ÷ cases × 100 | 25 / 32 = **78.1%** (partial counted as not passed) |
+| Overall pass rate | Passed ÷ cases × 100 | 25 / 32 = **78.1%** (partial counted as not passed). Retest after the 29 Nov fixes: 28 / 32 = **87.5%** (TC5, SE3 and SE6 now pass) |
 
 ### Overall chatbot score summary
 
@@ -204,7 +204,13 @@ Off-topic messages (I2, I5, R6) were refused without calling OpenAI. When inform
 
 These figures cover only the 32 cases in this document. Answer accuracy across the full test set is in [end_to_end_evaluation.md](end_to_end_evaluation.md): correctness 13 / 15, faithfulness 17 / 17, refusal 5 / 5, usefulness 20 / 20.
 
-The pass rates above are from the 28 November runs, **before** the 29 November fixes. They are kept as measured; the fixes are listed separately below.
+The pass rates above are from the 28 November runs, **before** the 29 November fixes. They are kept as measured. After the fixes, TC5, SE3 and SE6 were retested live and passed:
+
+| Metric | First test (28 Nov) | After fixes (29 Nov) |
+|---|---|---|
+| Sentiment handling | 10 / 12 | **12 / 12** |
+| Task completion | 60.0% | **80.0%** |
+| Overall pass rate | 78.1% (25 / 32) | **87.5% (28 / 32)** |
 
 ---
 
