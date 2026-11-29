@@ -268,3 +268,148 @@ def test_malay_off_topic_question_returns_malay_fallback(monkeypatch):
 def test_english_off_topic_question_returns_english_fallback(monkeypatch):
     monkeypatch.setattr(pipeline, "retrieve_context", lambda q: [])
     assert pipeline.process_question("How do I cook nasi lemak?", None) == pipeline.FALLBACK_MESSAGE
+
+
+# --- UX peer review fixes (29 Nov): follow-up memory and unrelated sources ---
+
+MUDARABAH_ROW = {"question": "What is Mudarabah?", "answer": "A profit-sharing contract.",
+                 "source": "BNM Policy Document: Mudarabah", "source_section": "para 2.1"}
+
+
+@pytest.mark.parametrize("message", ["How is the profit calculated?",
+                                     "What are the conditions for it?",
+                                     "Apa syarat dia?"])
+def test_detail_question_uses_the_previous_topic(monkeypatch, message):
+    searched = []
+    monkeypatch.setattr(pipeline, "retrieve_context",
+                        fake_search(searched, lambda q: "murabahah" in q))
+    monkeypatch.setattr(model, "generate_answer", lambda q, c: "Fake answer.", raising=False)
+    out = pipeline.process_question(message, HISTORY)
+    assert searched == [message, f"What is murabahah? {message}"]
+    assert out.startswith("Fake answer.")
+
+
+def test_question_naming_a_new_contract_is_not_combined(monkeypatch):
+    searched = []
+    monkeypatch.setattr(pipeline, "retrieve_context", fake_search(searched, lambda q: True))
+    monkeypatch.setattr(model, "generate_answer", lambda q, c: "Fake answer.", raising=False)
+    pipeline.process_question("What are the conditions of ijarah?", HISTORY)
+    assert searched == ["What are the conditions of ijarah?"]
+
+
+def test_sources_about_a_lookalike_contract_are_dropped(monkeypatch):
+    monkeypatch.setattr(pipeline, "retrieve_context", lambda q: [ROW, MUDARABAH_ROW])
+    seen = {}
+
+    def fake_generate(question, context):
+        seen["context"] = context
+        return "Fake answer."
+
+    monkeypatch.setattr(model, "generate_answer", fake_generate, raising=False)
+    out = pipeline.process_question("Apa itu murabahah?")
+    assert "Mudarabah" not in out
+    assert "Mudarabah" not in seen["context"]
+    assert "BNM Murabahah PD" in out
+
+
+def test_sources_are_kept_when_none_name_the_term():
+    assert pipeline.keep_matching_sources("What is sukuk?", [ROW]) == [ROW]
+
+
+def test_named_terms_accepts_other_spellings():
+    assert pipeline.named_terms("what is musharakah and murabaha") == {"musyarakah", "murabahah"}
+
+
+# --- Empathy (UX peer review: empathy 3/5; failed cases SE3 and SE6) ---
+
+def _no_search(monkeypatch):
+    searched = []
+    monkeypatch.setattr(pipeline, "retrieve_context", fake_search(searched, lambda q: False))
+    return searched
+
+
+@pytest.mark.parametrize("message", ["This bot is useless", "this is not helpful"])
+def test_frustration_gets_an_apology_without_search(monkeypatch, message):
+    searched = _no_search(monkeypatch)
+    out = pipeline.process_question(message)
+    assert searched == []
+    assert out.startswith("I'm sorry I haven't been helpful")
+
+
+def test_praise_gets_a_warm_reply(monkeypatch):
+    searched = _no_search(monkeypatch)
+    out = pipeline.process_question("Wow this is really helpful!!", HISTORY)
+    assert searched == []
+    assert out.startswith("I'm really glad that helped!")
+
+
+def test_malay_frustration_gets_a_malay_reply():
+    assert pipeline.emotion_reply("bot ni teruk la").startswith("Maaf")
+
+
+def test_worry_with_nothing_found_gets_support_not_fallback(monkeypatch):
+    _no_search(monkeypatch)
+    out = pipeline.process_question("I'm so confused right now")
+    assert out != pipeline.FALLBACK_MESSAGE
+    assert "step by step" in out
+
+
+def test_worry_with_a_finance_question_is_still_answered(monkeypatch):
+    monkeypatch.setattr(pipeline, "retrieve_context", lambda q: [ROW])
+    monkeypatch.setattr(model, "generate_answer", lambda q, c: "Fake answer.", raising=False)
+    out = pipeline.process_question("I'm worried, is murabahah halal?")
+    assert out.startswith("Fake answer.")
+
+
+def test_praise_with_a_question_is_not_small_talk():
+    assert pipeline.emotion_reply("This is helpful, but what is ijarah?") == ""
+
+
+@pytest.mark.parametrize("message", ["then?", "and then?", "go on", "next", "pastu?", "lepas tu?"])
+def test_keep_going_words_are_follow_ups(message):
+    assert pipeline.is_follow_up(message)
+
+
+@pytest.mark.parametrize("message", ["oh really", "Really?", "is it?", "wow really!!"])
+def test_surprise_gets_a_friendly_reply(message):
+    assert pipeline.small_talk_reply(message, HISTORY).startswith("Yes, really!")
+
+
+def test_malay_surprise_gets_a_malay_reply():
+    assert pipeline.small_talk_reply("oh ye ke", HISTORY).startswith("Ya, betul!")
+
+
+def test_small_talk_follows_a_malay_answer():
+    history = [{"role": "user", "content": "What is murabahah in Malay?"},
+               {"role": "assistant", "content": "Murabahah ialah jual beli dan bayaran "
+                "biasanya dibuat secara ansuran.\n\nSources:\n- x"}]
+    assert pipeline.small_talk_reply("oo", history).startswith("Baik!")
+
+
+def test_malay_question_naming_a_term_searches_again_with_the_term(monkeypatch):
+    searched = []
+    monkeypatch.setattr(pipeline, "retrieve_context",
+                        fake_search(searched, lambda q: q == "What is riba?"))
+    monkeypatch.setattr(model, "generate_answer", lambda q, c: "Jawapan.", raising=False)
+    out = pipeline.process_question("kalau camtu, pasal riba")
+    assert searched == ["kalau camtu, pasal riba", "What is riba?"]
+    assert out.startswith("Jawapan.")
+
+
+def test_terang_pasal_off_topic_gets_malay_fallback(monkeypatch):
+    monkeypatch.setattr(pipeline, "retrieve_context", lambda q: [])
+    assert pipeline.process_question("terang pasal zakat") == pipeline.FALLBACK_MESSAGE_MS
+
+
+def test_then_after_a_detail_follow_up_keeps_the_first_topic(monkeypatch):
+    searched = []
+    monkeypatch.setattr(pipeline, "retrieve_context",
+                        fake_search(searched, lambda q: "murabahah" in q))
+    monkeypatch.setattr(model, "generate_answer", lambda q, c: "Fake answer.", raising=False)
+    history = HISTORY + [
+        {"role": "user", "content": "How is the profit calculated?"},
+        {"role": "assistant", "content": "Cost plus profit.\n\nSources:\n- BNM Murabahah PD"},
+    ]
+    out = pipeline.process_question("then?", history)
+    assert searched[-1] == "What is murabahah? How is the profit calculated? then?"
+    assert out.startswith("Fake answer.")

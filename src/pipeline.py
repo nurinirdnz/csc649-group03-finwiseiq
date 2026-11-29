@@ -53,7 +53,44 @@ MAX_HISTORY_MESSAGES = 6  # the last 3 questions and 3 answers
 MAX_MESSAGE_CHARS = 500   # keep each earlier message short
 
 # Words that point back to something said earlier ("is IT halal?", "apa TU?").
-REFERENCE_WORDS = {"it", "its", "this", "that", "these", "those", "they", "them", "tu", "ni"}
+REFERENCE_WORDS = {"it", "its", "this", "that", "these", "those", "they", "them", "tu", "ni",
+                   "tersebut", "dia"}
+
+# Words that ask about a detail of a contract without naming it
+# ("How is the PROFIT calculated?", "Apa SYARAT dia?"), so they need the earlier topic.
+DETAIL_WORDS = {
+    "profit", "profits", "price", "pricing", "cost", "costs", "rate", "rates",
+    "condition", "conditions", "rule", "rules", "requirement", "requirements",
+    "risk", "risks", "asset", "assets", "difference", "different", "differ",
+    "compare", "comparison", "versus", "vs", "benefit", "benefits", "advantage",
+    "advantages", "disadvantage", "disadvantages", "step", "steps", "process",
+    "calculate", "calculated", "calculation", "type", "types", "pros", "cons",
+    "halal", "haram", "permissible", "allowed", "penalty", "ownership", "payment",
+    "syarat", "untung", "keuntungan", "harga", "kos", "risiko", "beza", "perbezaan",
+    "kelebihan", "kebaikan", "keburukan", "langkah", "proses", "jenis", "kira",
+    "dikira", "aset", "pemilikan", "bayaran",
+}
+
+# Islamic finance terms that look alike to the search model (murabahah vs
+# mudarabah), with their common spellings. Used to drop sources about a
+# different contract from the one the user asked about.
+TERMS = {
+    "murabahah": {"murabahah", "murabaha"},
+    "mudarabah": {"mudarabah", "mudaraba", "mudharabah"},
+    "musyarakah": {"musyarakah", "musharakah", "musharaka", "musyarakah"},
+    "ijarah": {"ijarah", "ijara"},
+    "tawarruq": {"tawarruq"},
+    "wakalah": {"wakalah", "wakala"},
+    "wadiah": {"wadiah", "wadi"},
+    "takaful": {"takaful"},
+    "istisna": {"istisna", "istisnaa"},
+    "qard": {"qard"},
+    "hibah": {"hibah"},
+    "sukuk": {"sukuk"},
+    "riba": {"riba"},
+    "gharar": {"gharar"},
+    "maysir": {"maysir"},
+}
 
 # A pure follow-up uses ONLY these words: it asks for more about the earlier
 # topic and brings no new topic of its own (English and Malay).
@@ -65,6 +102,10 @@ FOLLOW_UP_WORDS = REFERENCE_WORDS | {
     "about", "i", "don", "t", "understand",
     "lagi", "contoh", "terangkan", "jelaskan", "boleh", "bagi", "apa", "maksud",
     "kenapa", "macam", "mana", "sikit", "lebih", "lanjut", "tak", "faham",
+    # "keep going" words: "then?", "and then?", "go on", "next", "pastu?", "lepas tu?"
+    "then", "next", "continue", "go", "on", "after", "afterwards", "keep", "going",
+    "pastu", "lepastu", "lepas", "seterusnya", "kemudian", "sambung", "teruskan",
+    "pula", "pulak", "lg", "camne", "mcm",
 }
 
 
@@ -99,6 +140,41 @@ def refers_back(question: str) -> bool:
     return bool(set(_words(question)) & REFERENCE_WORDS)
 
 
+def named_terms(text: str) -> set[str]:
+    """Islamic finance terms named in the text, e.g. "Apa itu murabaha?" -> {"murabahah"}."""
+    words = set(_words(text))
+    return {term for term, spellings in TERMS.items() if words & spellings}
+
+
+def needs_earlier_topic(question: str) -> bool:
+    """True if the question only makes sense with the earlier topic.
+
+    "Tell me more", "Is it halal?" and "How is the profit calculated?" -> True.
+    "What is ijarah?" -> False (it names its own topic).
+    "How do I cook nasi lemak?" -> False (a new, off-topic subject).
+    """
+    if is_follow_up(question) or refers_back(question):
+        return True
+    if named_terms(question):
+        return False
+    return bool(set(_words(question)) & DETAIL_WORDS)
+
+
+def keep_matching_sources(searched: str, results: list[dict]) -> list[dict]:
+    """Drop matches about a different contract from the one asked about.
+
+    "What is murabahah?" can also match the Mudarabah row, because the two
+    words look alike to the search model. If the question names a term, keep
+    only the rows about that term. If no row names it, keep the results as they are.
+    """
+    asked = named_terms(searched)
+    if not asked:
+        return results
+    kept = [r for r in results
+            if named_terms(f"{r.get('question', '')} {r.get('source', '')}") & asked]
+    return kept or results
+
+
 def last_topic_question(history: list[dict] | None) -> str:
     """The user's last question that got a real answer (one with sources).
 
@@ -113,6 +189,11 @@ def last_topic_question(history: list[dict] | None) -> str:
         reply = messages[i + 1] if i + 1 < len(messages) else {}
         answered = "\n\nSources:" in _message_text(reply.get("content"))
         if text and answered and not is_follow_up(text):
+            if needs_earlier_topic(text):
+                # "How is the profit calculated?" has no topic of its own, so
+                # keep the question before it: "What is murabahah? How is ...?"
+                earlier = last_topic_question(messages[:i])
+                return f"{earlier} {text}" if earlier else text
             return text
     return ""
 
@@ -153,6 +234,16 @@ GOODBYES_MS = {
     "selamat tinggal", "jumpa lagi", "jumpa lagi nanti", "ok jumpa lagi", "babai",
     "bai", "chow", "gerak dulu", "saya pergi dulu", "pergi dulu", "terima kasih bye",
 }
+# Surprised reactions: "oh really", "is it?", "ye ke?".
+SURPRISE = {
+    "really", "oh really", "ohh really", "wow really", "really ah", "really meh",
+    "seriously", "oh seriously", "is it", "oh is it", "is that so", "oh is that so",
+    "is that true", "no way", "for real", "wow", "whoa",
+}
+SURPRISE_MS = {
+    "betul ke", "betul ka", "ye ke", "yeke", "oh ye ke", "iye ke", "ya ke", "oh ya ke",
+    "serius", "serius ke", "biar betul", "ye ka", "yeka", "eh ye ke", "oh betul ke",
+}
 # Thinking sounds of any length: "hmm", "hmmmm", "umm", "erm", "uh".
 HESITATION = re.compile(r"h+m+|u+m+|e+r+m*|u+h+")
 
@@ -166,6 +257,8 @@ MALAY_WORDS = {
     "faham", "fhm", "baik", "kewangan", "kwgn", "mcm", "camne", "camana", "duit", "wang",
     "simpan", "hai", "salam", "aslm", "assalamualaikum", "terima", "kasih", "selamat",
     "jumpa", "maceh", "macey",
+    "terang", "pasal", "psl", "tentang", "mengenai", "kalau", "kalo", "klu",
+    "camtu", "cmtu", "macamtu", "sikit", "skit",
 }
 
 
@@ -179,6 +272,17 @@ def conversation_is_malay(history: list[dict] | None) -> bool:
                 return bool(set(words) & MALAY_WORDS)
     return False
 
+def last_answer_is_malay(history: list[dict] | None) -> bool:
+    """True if the chatbot's last answer was written in Malay."""
+    for msg in reversed(history or []):
+        if isinstance(msg, dict) and msg.get("role") == "assistant":
+            answer = _message_text(msg.get("content")).split("\n\nSources:")[0]
+            malay_words = {"ialah", "adalah", "dan", "yang", "untuk", "kepada",
+                           "dengan", "dalam", "tidak", "boleh", "secara", "biasanya"}
+            return len(set(_words(answer)) & malay_words) >= 2
+    return False
+
+
 def small_talk_reply(question: str, history: list[dict] | None = None) -> str:
     """A friendly reply to "oh ok", "thanks" or "bye"; "" if it is not small talk.
 
@@ -191,7 +295,7 @@ def small_talk_reply(question: str, history: list[dict] | None = None) -> str:
     has_topic = bool(last_topic_question(history))
         # "ok", "hmm", "tq" and "bye" are used in both languages, so they get
     # a Malay reply if the user has been writing in Malay.
-    malay = conversation_is_malay(history)
+    malay = conversation_is_malay(history) or last_answer_is_malay(history)
     if words and not text:  # only thinking sounds, e.g. "hmm" or "umm"
         if malay:
             if has_topic:
@@ -204,6 +308,16 @@ def small_talk_reply(question: str, history: list[dict] | None = None) -> str:
                     'say "tell me more" or "explain it more simply".')
         return ("No worries, take your time! 😊 You can ask me things like "
                 '"What is murabahah?" or "What is customer due diligence?"')
+    if text in SURPRISE_MS or (text in SURPRISE and malay):
+        if has_topic:
+            return ('Ya, betul! 😊 Nak saya terangkan dengan lebih lanjut? Taip '
+                    '"terangkan lagi" atau "contoh".')
+        return 'Ya! 😊 Ada soalan tentang kewangan Islam yang boleh saya bantu?'
+    if text in SURPRISE:
+        if has_topic:
+            return ("Yes, really! 😊 Would you like me to explain it further? "
+                    'Just say "tell me more" or "give me an example".')
+        return "Yes! 😊 Is there an Islamic finance question I can help you with?"
     if text in ACKNOWLEDGEMENTS_MS or (text in ACKNOWLEDGEMENTS and malay):
         more = ' Atau taip "terangkan lagi" untuk penjelasan lanjut.' if has_topic else ""
         return "Baik! 😊 Ada apa-apa lagi yang boleh saya bantu?" + more
@@ -218,6 +332,61 @@ def small_talk_reply(question: str, history: list[dict] | None = None) -> str:
         return "Selamat tinggal! 👋 Terima kasih kerana menggunakan FinWiseIQ."
     if text in GOODBYES:
         return "Goodbye! 👋 Thanks for using FinWiseIQ. Come back anytime."
+    return ""
+
+
+# Feelings shown in a message with no finance question (SE3, SE6).
+PRAISE_WORDS = {
+    "helpful", "useful", "amazing", "awesome", "perfect", "excellent",
+    "brilliant", "fantastic", "membantu", "berguna", "hebat",
+}
+FRUSTRATION_WORDS = {
+    "useless", "stupid", "annoying", "frustrating", "frustrated", "terrible",
+    "unhelpful", "wrong", "rubbish", "hate", "bodoh", "teruk", "geram", "menyampah",
+    "lembap", "bengang", "hampa",
+}
+WORRY_WORDS = {
+    "worried", "worry", "scared", "afraid", "stressed", "stress", "anxious", "nervous",
+    "confused", "confusing", "risau", "takut", "bimbang", "keliru", "pening",
+}
+
+
+def emotion_reply(question: str, history: list[dict] | None = None,
+                  nothing_found: bool = False) -> str:
+    """A caring reply to a message that shows a feeling but asks nothing; "" otherwise.
+
+    Praise and frustration ("This bot is useless", "Wow this is really
+    helpful!!") are answered before any search. Worry or confusion with no
+    match in the knowledge base gets support instead of the cold fallback.
+    """
+    words = set(_words(question))
+    if named_terms(question) or words & DETAIL_WORDS:
+        return ""  # it has a finance topic, so answer it normally
+    malay = conversation_is_malay(history) or conversation_is_malay(
+        [{"role": "user", "content": question}])
+    has_question = "?" in question
+    if words & {"not", "tak", "x", "tidak"} and words & PRAISE_WORDS:
+        words = (words - PRAISE_WORDS) | {"unhelpful"}  # "not helpful" is a complaint
+    if words & FRUSTRATION_WORDS and not has_question:
+        if malay:
+            return ("Maaf kerana jawapan saya tidak membantu. 🙏 Boleh beritahu topik "
+                    "kewangan Islam atau pematuhan yang anda cari? Saya akan cuba "
+                    'jelaskan dengan lebih baik, contohnya "Apa itu murabahah?"')
+        return ("I'm sorry I haven't been helpful so far. 🙏 Could you tell me which "
+                "Islamic finance or compliance topic you're looking for? I'll do my best "
+                'to explain it more clearly, for example "What is murabahah?"')
+    if words & PRAISE_WORDS and not has_question:
+        if malay:
+            return "Gembira dapat membantu! 😊 Ada apa-apa lagi yang anda ingin tahu?"
+        return "I'm really glad that helped! 😊 Is there anything else you'd like to know?"
+    if words & WORRY_WORDS and nothing_found:
+        if malay:
+            return ("Tak apa, ramai yang rasa begitu bila mula belajar tentang kewangan "
+                    "Islam. 😊 Beritahu saya bahagian yang mengelirukan, dan kita "
+                    'terangkan satu per satu, contohnya "Apa itu riba?"')
+        return ("That's completely understandable, as many people find this topic "
+                "confusing at first. 😊 Tell me which part worries you and we can go "
+                'through it step by step, for example "What is riba?"')
     return ""
 
 
@@ -240,20 +409,35 @@ def process_question(question: str, history: list[dict] | None = None) -> str:
         return EMPTY_MESSAGE
     question = question.strip()
 
-    reply = small_talk_reply(question, history)
+    reply = small_talk_reply(question, history) or emotion_reply(question, history)
     if reply:
-        return reply  # small talk: no search and no OpenAI call
+        return reply  # small talk or a feeling: no search and no OpenAI call
 
     results = retrieve_context(question)
+    searched = question
     topic = last_topic_question(history)
     uses_history = False
-    if topic and (is_follow_up(question) or (results and refers_back(question))):
-        # "Tell me more" has no topic of its own, and "How is it different
-        # from ijarah?" needs the earlier topic too, so search with both.
-        combined = retrieve_context(f"{topic} {question}")
+    if topic and needs_earlier_topic(question):
+        # "Tell me more" and "How is the profit calculated?" have no topic of
+        # their own, and "How is it different from ijarah?" needs the earlier
+        # topic too, so search with both.
+        searched = f"{topic} {question}"
+        combined = retrieve_context(searched)
         if combined:
             results, uses_history = combined, True
+        else:
+            searched = question
+    if not results and named_terms(question):
+        # "kalau camtu, pasal riba" scores too low because of the extra Malay
+        # words, so search again with just the term: "What is riba?"
+        searched = " ".join(f"What is {t}?" for t in sorted(named_terms(question)))
+        results = retrieve_context(searched)
+    results = keep_matching_sources(searched, results)
     if not results:  # off-topic: OpenAI is NOT called
+        # Worry or confusion with nothing to look up gets support, not the fallback.
+        reply = emotion_reply(question, history, nothing_found=True)
+        if reply:
+            return reply
         if conversation_is_malay([{"role": "user", "content": question}]):
             return FALLBACK_MESSAGE_MS
         return FALLBACK_MESSAGE

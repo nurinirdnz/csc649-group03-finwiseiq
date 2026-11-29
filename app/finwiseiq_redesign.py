@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import re
 from pathlib import Path
 from typing import Callable
 
@@ -81,9 +82,36 @@ def _append_question(message: str, history: list[dict] | None):
     return safe_history + [{"role": "user", "content": question}], question
 
 
-def _answer_message(question: str, history: list[dict], responder: Callable) -> dict:
+# Words a greeting can be made of, so "yoo hello", "hey there" and "hiii" all count.
+ENGLISH_GREETING_WORDS = {
+    "hi", "hello", "hey", "heya", "hiya", "yo", "yoo", "helo", "howdy", "there",
+    "everyone", "all", "good", "morning", "afternoon", "evening", "bot", "finwiseiq",
+}
+MALAY_GREETING_WORDS = {"hai", "hye", "haii", "helo", "selamat", "pagi", "petang", "malam"}
+SALAM_WORDS = {"salam", "assalamualaikum", "assalamu", "alaikum", "aslm", "slm"}
+
+
+def _greeting_reply(question: str) -> str | None:
+    """Reply to a message made only of greeting words; None if it is not a greeting."""
     greeting = " ".join(question.casefold().strip("!?., ").split())
-    answer = GREETING_RESPONSES.get(greeting)
+    if greeting in GREETING_RESPONSES:
+        return GREETING_RESPONSES[greeting]
+    # "hiii" -> "hi", "hellooo" -> "hello", "yooo" -> "yo"
+    words = [re.sub(r"(.)\1{2,}", r"\1", w) for w in re.findall(r"[a-z]+", greeting)]
+    if not words or not set(words) <= ENGLISH_GREETING_WORDS | MALAY_GREETING_WORDS | SALAM_WORDS:
+        return None
+    if set(words) & SALAM_WORDS:
+        return SALAM_GREETING
+    if set(words) & (MALAY_GREETING_WORDS - ENGLISH_GREETING_WORDS):
+        return MALAY_GREETING
+    if set(words) & {"hi", "hello", "hey", "heya", "hiya", "yo", "yoo", "helo", "howdy", "morning",
+                     "afternoon", "evening"}:
+        return ENGLISH_GREETING
+    return None  # e.g. "good", "all" or "there" alone are not greetings
+
+
+def _answer_message(question: str, history: list[dict], responder: Callable) -> dict:
+    answer = _greeting_reply(question)
     if answer is None:
         try:
             answer = responder(question, history)
