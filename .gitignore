@@ -93,6 +93,7 @@ auth.json
 *.pdf
 *.PDF
 *.Pdf
+!docs/FinWiseIQ_Group03_Presentation_CDCS2305B.pdf
 
 # Local third-party reference documents (BNM, FATF, IFSB, ...)
 reference-docs/

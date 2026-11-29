@@ -453,6 +453,7 @@ csc649-group03-finwiseiq/
 │   ├── sample.csv                 # Early placeholder rows used during setup (not used by the app)
 │   └── README.md                  # Dataset columns, categories and data rules
 ├── docs/
+│   ├── FinWiseIQ_Group03_Presentation_CDCS2305B.pdf # Final presentation slides
 │   ├── source_registry.md         # All 17 source documents with links
 │   ├── retrieval_evaluation.md    # Retrieval accuracy and threshold calibration (KAN-36)
 │   ├── generation_test_results.md # OpenAI generation tests (KAN-24)
@@ -740,6 +741,8 @@ BNM policy documents are copyrighted by BNM. The dataset only paraphrases short 
 
 **Demo video (5:03):** [Watch the FinWiseIQ demo on Google Drive](https://drive.google.com/file/d/1D9-QOf7ENfYPydvR1-qoJJJ8yh2Jsr-C/view?usp=sharing)
 
+**Presentation slides:** [docs/FinWiseIQ_Group03_Presentation_CDCS2305B.pdf](docs/FinWiseIQ_Group03_Presentation_CDCS2305B.pdf)
+
 The video shows the running chatbot after the 29 November fixes. Each member recorded their own part:
 
 | Part                       | Shows                                                                                         |
@@ -759,7 +762,7 @@ The video shows the running chatbot after the 29 November fixes. Each member rec
 
 | Answer with sources                                     | Off-topic question                                           |
 | ------------------------------------------------------- | ------------------------------------------------------------ |
-| ![Murabahah answer](docs/screenshots/U02_murabahah.png) | ![Out-of-scope reply](docs/screenshots/U07_out_of_scope.png) |
+| ![Murabahah answer with sources](docs/screenshots/chat_answer_sources.png) | ![Out-of-scope reply](docs/screenshots/chat_off_topic.png) |
 
 More screenshots, including before and after each fix, are in [docs/screenshots/chatbot_test_evidence/](docs/screenshots/chatbot_test_evidence/).
 
