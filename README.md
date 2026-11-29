@@ -604,6 +604,10 @@ The two partial answers were T13 and T14. In both, the missing detail (the 2019 
   | ------- | ----------- | ------- | ---- | -------- | ---------- | -------- | ------- | ----- | ----- | ------- |
   | Average | 5.00        | 4.75    | 4.75 | **3.75** | 4.75       | **4.25** | 4.75    | 4.75  | 4.50  | 4.67    |
 
+  **Evidence:** the Google Form results from the two outside testers (one each from the SAND group and the Health and Wellness group), 28 November 2026, before the fixes. Every criterion got 5 / 5 from both, except empathy (3 and 5) and overall satisfaction (4 and 5).
+
+  <img src="docs/screenshots/ux_review_outside_testers.png" alt="Google Form results of the UX peer review from two outside testers: 5 out of 5 on every criterion except empathy (3 and 5) and overall satisfaction (4 and 5)" width="700">
+
 - **Improvements after the review (29 Nov):** empathy and flow scored lowest, so 12 fixes were made: better follow-ups, empathy replies, look-alike sources removed, better Malay handling, more greetings and a full-width layout. Each fix has a before/after screenshot or an automated test. See [Improvements after the UX peer review](docs/chatbot_test_cases.md#improvements-after-the-ux-peer-review).
 
 ---

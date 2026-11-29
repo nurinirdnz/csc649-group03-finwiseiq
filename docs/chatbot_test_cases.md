@@ -143,6 +143,10 @@ Four reviewers took part (28 November 2026):
 | **Overall satisfaction** | 4 | 5 | not rated | 5 | 4.67 |
 | **Reviewer average** | 4.70 | 5.00 | 3.78 | 4.80 | **UX average: 4.59 / 5** |
 
+**Evidence (outside testers):** the Google Form "FinWiseIQ UX Peer Review" results, 28 November 2026, before the 29 November fixes. They match the two outside-tester columns above: 5 on every criterion except empathy (3 and 5) and overall satisfaction (4 and 5).
+
+<img src="screenshots/ux_review_outside_testers.png" alt="Google Form results of the UX peer review from two outside testers" width="700">
+
 **How to calculate:**
 - *Average* (last column) is the mean of each row.
 - *Reviewer average* is the mean of each column.
