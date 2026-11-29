@@ -598,13 +598,17 @@ The two partial answers were T13 and T14. In both, the missing detail (the 2019 
   - F1 and F3 are fixed.
   - F2 (Malay wording) is partly fixed.
   - F4 (missing knowledge-base rows) is partly resolved: TC5 passed on retest, but topics such as zakat have no rows.
-- **UX peer review:** average **4.59 / 5**, from two outside testers (from two other groups) and two team members.
+- **UX peer review:** two outside testers averaged **4.85 / 5** across 20 Google Form ratings. Two team members also self-reported their ratings. The combined **4.59 / 5** and the criterion averages below include those self-reported ratings and are not independently verified.
 
   |         | Ease of use | Clarity | Tone | Empathy  | Engagement | Flow     | Comfort | Speed | Trust | Overall |
   | ------- | ----------- | ------- | ---- | -------- | ---------- | -------- | ------- | ----- | ----- | ------- |
-  | Average | 5.00        | 4.75    | 4.75 | **3.75** | 4.75       | **4.25** | 4.75    | 4.75  | 4.50  | 4.67    |
+  | Combined average | 5.00        | 4.75    | 4.75 | **3.75** | 4.75       | **4.25** | 4.75    | 4.75  | 4.50  | 4.67    |
 
-- **Improvements after the review (29 Nov):** empathy and flow scored lowest, so 12 fixes were made: better follow-ups, empathy replies, look-alike sources removed, better Malay handling, more greetings and a full-width layout. Each fix has a before/after screenshot or an automated test. See [Improvements after the UX peer review](docs/chatbot_test_cases.md#improvements-after-the-ux-peer-review).
+  **Evidence:** the Google Form results from the two outside testers, 28 November 2026, before the fixes. Every criterion got 5 / 5 from both, except empathy (3 and 5) and overall satisfaction (4 and 5).
+
+  <img src="docs/screenshots/ux_review_outside_testers.png" alt="Google Form results of the UX peer review from two outside testers: 5 out of 5 on every criterion except empathy (3 and 5) and overall satisfaction (4 and 5)" width="700">
+
+- **Improvements after the review (29 Nov):** empathy and flow scored lowest in the combined ratings, so 12 fixes were made: better follow-ups, empathy replies, look-alike sources removed, better Malay handling, more greetings and a full-width layout. Each fix has a before/after screenshot or an automated test. See [Improvements after the UX peer review](docs/chatbot_test_cases.md#improvements-after-the-ux-peer-review).
 
 ---
 
@@ -743,6 +747,8 @@ BNM policy documents are copyrighted by BNM. The dataset only paraphrases short 
 
 **Presentation slides:** [docs/FinWiseIQ_Group03_Presentation_CDCS2305B.pdf](docs/FinWiseIQ_Group03_Presentation_CDCS2305B.pdf)
 
+Slide 16 shows the combined UX average of **4.59 / 5** without the evidence caveat. Update the source slides and re-export the PDF to show the verified outside-tester average of **4.85 / 5** and label the combined score as not independently verified.
+
 The video shows the running chatbot after the 29 November fixes. Each member recorded their own part:
 
 | Part                       | Shows                                                                                         |
@@ -752,7 +758,7 @@ The video shows the running chatbot after the 29 November fixes. Each member rec
 | Follow-up questions        | "What is murabahah?" → "oh ok" → "How is the profit calculated?": the chatbot keeps the topic |
 | Malay and small talk       | Malay questions, greetings and friendly replies                                               |
 | Questions it cannot answer | Off-topic questions get a polite fallback; the chatbot does not invent answers                |
-| Results                    | Test results (28 / 32 = 87.5%) and the UX rating (4.59 / 5)                                   |
+| Results                    | Test results (28 / 32 = 87.5%) and the combined UX rating (4.59 / 5, includes self-reported team ratings, not independently verified)                                   |
 
 ### Screenshots
 
