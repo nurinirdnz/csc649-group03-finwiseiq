@@ -590,11 +590,11 @@ The two partial answers were T13 and T14. In both, the missing detail (the 2019 
   - Intent accuracy: 85.7%
   - Context retention: 12 / 12
   - Sentiment handling: 10 / 12
-  - Task completion: 60.0%
+  - Task completion: 60.0% (80.0% on the 29 Nov retest, after TC5 passed)
 - **Failed cases:** four patterns (F1–F4), each with its cause:
   - F1 and F3 are fixed.
   - F2 (Malay wording) is partly fixed.
-  - F4 (missing knowledge-base rows, for example zakat) is still open.
+  - F4 (missing knowledge-base rows) is partly resolved: TC5 passed on retest, but topics such as zakat have no rows.
 - **UX peer review:** average **4.59 / 5**, from two outside testers (from two other groups) and two team members.
 
   | | Ease of use | Clarity | Tone | Empathy | Engagement | Flow | Comfort | Speed | Trust | Overall |

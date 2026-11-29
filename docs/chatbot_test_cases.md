@@ -184,7 +184,7 @@ Four reviewers took part (28 November 2026):
 | Response relevance | Fully relevant ÷ relevance cases × 100 | 5 / 7 = **71.4%** fully relevant. R4 and R5 are partial: R4 found the right rows at ranks 2 and 3; R5 understood the question but the answer was incomplete. No answer was off-topic |
 | Context retention score | Sum of 0–2 scores ÷ (2 × flows) | S1 2, S2 2, S3 2, S4 2, S5 2, S6 2 → **12 / 12** |
 | Sentiment handling score | Sum of 0–2 scores ÷ (2 × cases) | SE1 2, SE2 2, SE3 1, SE4 2, SE5 2, SE6 1 → **10 / 12**. SE3 and SE6 score 1 because the fallback is polite but ignores the user's emotion |
-| Task completion rate | Tasks completed ÷ tasks attempted × 100 | 3 / 5 = **60.0%** (TC3 and TC5 failed) |
+| Task completion rate | Tasks completed ÷ tasks attempted × 100 | 3 / 5 = **60.0%** (TC3 and TC5 failed). Retest after the 29 Nov fixes: 4 / 5 = **80.0%** (TC5 passed; TC3 still fails) |
 | UX average (1–5) | Mean of all UX scores | 179 / 39 = **4.59** (outside testers 4.85, team 4.32) |
 | Overall pass rate | Passed ÷ cases × 100 | 25 / 32 = **78.1%** (partial counted as not passed) |
 
@@ -196,7 +196,7 @@ Four reviewers took part (28 November 2026):
 | Response relevance | 71.4% fully relevant | No off-topic answers; two answers were incomplete or ranked lower |
 | Context retention | 12 / 12 | Topic kept across follow-ups, small talk and Malay after the KAN-47 fix |
 | Sentiment handling | 10 / 12 | Confused and frustrated *questions* get calm, simple answers; emotional messages with no question get the fallback |
-| Task completion | 60.0% | Single-fact tasks completed; a Malay task and a structured-list task did not |
+| Task completion | 60.0% (80.0% on retest) | Single-fact tasks completed; a Malay task and a structured-list task did not. On the 29 Nov retest the list task (TC5) passed |
 | UX | Scenario passed; rating **4.59 / 5** | Highest: ease of use (5.00). Lowest: empathy (3.75) and flow (4.25), fixed on 29 Nov |
 | **Overall** | **25 / 32 = 78.1%** | Failures fall into three patterns: Malay-only wording (F2), emotional messages with no question (F3) and gaps in the knowledge base (F4) |
 
@@ -243,7 +243,7 @@ The pass rates above are from the 28 November runs, **before** the 29 November f
 - **Fix (29 Nov, after the UX peer review):** `emotion_reply()` in `src/pipeline.py` now recognises praise, frustration and worry words in English and Malay, and replies warmly instead of showing the fallback.
 - **Status:** ✅ fixed, covered by automated tests and retested live on 29 Nov ([SE3_after_fix](screenshots/chatbot_test_evidence/SE3_after_fix.png), [SE6_after_fix](screenshots/chatbot_test_evidence/SE6_after_fix.png)). SE3 and SE6 keep their 28 Nov scores above, because those were the measured results.
 
-### F4. Gaps in the knowledge base give incomplete answers (TC5, R5): open
+### F4. Gaps in the knowledge base give incomplete answers (TC5, R5): partly resolved
 
 - **What happened:**
   - "List 3 key Shariah requirements for a valid Murabahah contract according to BNM." got only one point (how the price is set).
@@ -251,7 +251,8 @@ The pass rates above are from the 28 November runs, **before** the 29 November f
 - **Cause:** the 55-row dataset holds short Q&A pairs, not the full policy documents. There is no row listing the Murabahah contract requirements or the full KYC/AML requirements, so retrieval returns the closest rows and the model correctly refuses to fill the gap.
 - **Good behaviour:** in both cases the chatbot said the information was not available instead of inventing it, as the system prompt requires.
 - **Possible fix:** add Q&A rows for common "list the requirements" questions (Murabahah contract requirements, KYC/CDD steps), with sources from the BNM policy documents.
-- **Status:** open; not planned before submission.
+- **Retest (29 Nov, after the fixes):** TC5 now lists all three requirements (asset acquired first, cost and mark-up disclosed, price agreed), citing Murabahah paras 10.1 and 14.1–14.5: [TC5_after_fix](screenshots/chatbot_test_evidence/TC5_after_fix.png). The list comes from several retrieved rows together, and only Murabahah sources are now kept (fix #3). Generated answers can vary between runs, so this is one passing run, not a guarantee.
+- **Status:** partly resolved; R5 (KYC/AML requirements) and topics such as zakat still have no rows.
 
 ---
 
@@ -280,6 +281,8 @@ The pass rates above are from the 28 November runs, **before** the 29 November f
 - "How is the profit calculated?" after a murabahah question now finds the murabahah rows.
 
 **Live retest after the fixes (29 Nov, real OpenAI API):**
+- TC5 (list 3 Murabahah requirements) now passes: [TC5_after_fix](screenshots/chatbot_test_evidence/TC5_after_fix.png). Task completion on retest: 4 / 5 = 80.0%.
+- TC3 ("mcm mana nak simpan duit dlm shariah-compliant way?") still fails, but now gets the Malay out-of-scope message: [TC3_after_fix](screenshots/chatbot_test_evidence/TC3_after_fix.png).
 - SE3 "THIS BOT IS USELESS" now gets an apology and an offer to help: [SE3_after_fix](screenshots/chatbot_test_evidence/SE3_after_fix.png).
 - SE6 "WOW THIS IS REALLY HELPFUL" now gets a warm reply: [SE6_after_fix](screenshots/chatbot_test_evidence/SE6_after_fix.png). The reply is in Malay because the chatbot's previous answer was in Malay (fix #7).
 - Prompt change (#5): "I'm worried my car financing isn't halal. What is murabahah?" starts with "That's a common concern.", explains murabahah with sources, and still declines to rule on the user's own financing, as the system prompt requires: [fix5](screenshots/chatbot_test_evidence/fix5_prompt_empathy_after.png).
