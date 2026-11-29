@@ -502,13 +502,13 @@ csc649-group03-finwiseiq/
 
 ### Automated tests
 
-The test suite has **147 tests** and runs without an API key. The tests mock OpenAI calls and backend calls where needed.
+The test suite has **148 tests** and runs without an API key. The tests mock OpenAI calls and backend calls where needed.
 
 | File                      | Tests | What is checked                                                                                                                                                     |
 | ------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `tests/test_retrieval.py` | 5     | Dataset loads with all columns; a missing column raises an error; relevant questions return sorted matches; off-topic and empty questions return nothing            |
 | `tests/test_model.py`     | 15    | Context-grounded generation; input validation; timeout, authentication, rate-limit, connection and other API errors; key redaction in logs; empty responses; Malay queries and refusals |
-| `tests/test_pipeline.py`  | 71    | Input validation, retrieval and citations, off-topic fallback, API error handling, follow-up retrieval (including detail and "keep going" follow-ups), topic kept after small talk, small-talk and surprise replies in English and Malay, empathy replies, look-alike sources dropped, a second search by term name ("pasal riba"), Malay/English off-topic fallback, and history limits |
+| `tests/test_pipeline.py`  | 72    | Input validation, retrieval and citations, off-topic fallback, API error handling, follow-up retrieval (including detail and "keep going" follow-ups), topic kept after small talk, small-talk and surprise replies in English and Malay, empathy replies, look-alike sources dropped, a second search by term name ("pasal riba"), Malay/English off-topic fallback, and history limits |
 | `tests/test_interface.py` | 13    | Input validation, response display, Gradio history forwarding, local greetings, backend exceptions, and invalid replies |
 | `tests/test_finwiseiq_redesign.py` | 43 | Branded UI response rendering, question shown while the answer loads, welcome message, local greetings (including "yoo hello" and "hiii"), full-width page, repeated blank-input handling, Clear, suggested questions, assets, mobile layout, and reduced motion |
 
@@ -601,7 +601,7 @@ The two partial answers were T13 and T14. In both, the missing detail (the 2019 
   |---|---|---|---|---|---|---|---|---|---|---|
   | Average | 5.00 | 4.75 | 4.75 | **3.75** | 4.75 | **4.25** | 4.75 | 4.75 | 4.50 | 4.67 |
 
-- **Improvements after the review (29 Nov):** empathy and flow scored lowest, so 11 fixes were made: better follow-ups, empathy replies, look-alike sources removed, better Malay handling, more greetings and a full-width layout. Each fix has a before/after screenshot or an automated test. See [Improvements after the UX peer review](docs/chatbot_test_cases.md#improvements-after-the-ux-peer-review).
+- **Improvements after the review (29 Nov):** empathy and flow scored lowest, so 12 fixes were made: better follow-ups, empathy replies, look-alike sources removed, better Malay handling, more greetings and a full-width layout. Each fix has a before/after screenshot or an automated test. See [Improvements after the UX peer review](docs/chatbot_test_cases.md#improvements-after-the-ux-peer-review).
 
 ---
 

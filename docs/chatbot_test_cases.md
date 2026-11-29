@@ -279,6 +279,7 @@ The pass rates above are from the 28 November runs, **before** the 29 November f
 | 9 | Empty space on the left of the page until the first long reply | Live testing | The page now always fills the window width | `app/finwiseiq_theme.css` | Before: [fix9](screenshots/chatbot_test_evidence/fix9_layout_before.png), after: [fix9](screenshots/chatbot_test_evidence/fix8_9_greeting_layout_after.png) |
 | 10 | "kalau camtu, pasal riba" got the fallback, although the dataset has a riba row (the extra Malay words lowered the match score) | Live testing | If nothing is found but the question names a term (riba, murabahah…), the chatbot searches again with "What is riba?" | `src/pipeline.py` | Auto test, routing check |
 | 11 | "terang pasal zakat" got the out-of-scope message in **English** | Live testing | Added more Malay words (terang, pasal, kalau, camtu…) so the message is shown in Malay | `src/pipeline.py` | Auto test, routing check |
+| 12 | "then?" after "How is the profit calculated?" got the fallback: the detail question became the topic, but it names no contract | Testing the demo script | A detail follow-up now keeps the question before it as part of the topic ("What is murabahah? How is the profit calculated?") | `src/pipeline.py` | After: [1](screenshots/chatbot_test_evidence/fix12_chain_1_question.png), [2](screenshots/chatbot_test_evidence/fix12_chain_2_profit.png), [3](screenshots/chatbot_test_evidence/fix12_chain_3_then.png) |
 
 **Checked with real retrieval** (OpenAI replaced by a stub):
 - "What is murabahah?" and "Apa itu murabahah?" now list only Murabahah sources.
@@ -293,7 +294,7 @@ The pass rates above are from the 28 November runs, **before** the 29 November f
 - SE6 "WOW THIS IS REALLY HELPFUL" now gets a warm reply: [SE6_after_fix](screenshots/chatbot_test_evidence/SE6_after_fix.png). The reply is in Malay because the chatbot's previous answer was in Malay (fix #7).
 - Prompt change (#5): "I'm worried my car financing isn't halal. What is murabahah?" starts with "That's a common concern.", explains murabahah with sources, and still declines to rule on the user's own financing, as the system prompt requires: [fix5](screenshots/chatbot_test_evidence/fix5_prompt_empathy_after.png).
 
-**Automated tests:** 39 new tests; the full suite has **147 tests, all passing**.
+**Automated tests:** 40 new tests; the full suite has **148 tests, all passing**.
 
 **Still open:**
 - "hmm idk" still gets the fallback ([open_hmm_idk](screenshots/chatbot_test_evidence/open_hmm_idk.png)). It is a known gap, not fixed before submission.

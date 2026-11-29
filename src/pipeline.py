@@ -189,6 +189,11 @@ def last_topic_question(history: list[dict] | None) -> str:
         reply = messages[i + 1] if i + 1 < len(messages) else {}
         answered = "\n\nSources:" in _message_text(reply.get("content"))
         if text and answered and not is_follow_up(text):
+            if needs_earlier_topic(text):
+                # "How is the profit calculated?" has no topic of its own, so
+                # keep the question before it: "What is murabahah? How is ...?"
+                earlier = last_topic_question(messages[:i])
+                return f"{earlier} {text}" if earlier else text
             return text
     return ""
 

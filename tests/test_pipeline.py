@@ -399,3 +399,17 @@ def test_malay_question_naming_a_term_searches_again_with_the_term(monkeypatch):
 def test_terang_pasal_off_topic_gets_malay_fallback(monkeypatch):
     monkeypatch.setattr(pipeline, "retrieve_context", lambda q: [])
     assert pipeline.process_question("terang pasal zakat") == pipeline.FALLBACK_MESSAGE_MS
+
+
+def test_then_after_a_detail_follow_up_keeps_the_first_topic(monkeypatch):
+    searched = []
+    monkeypatch.setattr(pipeline, "retrieve_context",
+                        fake_search(searched, lambda q: "murabahah" in q))
+    monkeypatch.setattr(model, "generate_answer", lambda q, c: "Fake answer.", raising=False)
+    history = HISTORY + [
+        {"role": "user", "content": "How is the profit calculated?"},
+        {"role": "assistant", "content": "Cost plus profit.\n\nSources:\n- BNM Murabahah PD"},
+    ]
+    out = pipeline.process_question("then?", history)
+    assert searched[-1] == "What is murabahah? How is the profit calculated? then?"
+    assert out.startswith("Fake answer.")
