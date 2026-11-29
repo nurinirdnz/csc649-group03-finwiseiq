@@ -195,10 +195,10 @@ Four reviewers took part (28 November 2026):
 | Intent accuracy | 85.7% | English, typos, slang and Malay with shared terms routed correctly; Malay-only wording can match the wrong row |
 | Response relevance | 71.4% fully relevant | No off-topic answers; two answers were incomplete or ranked lower |
 | Context retention | 12 / 12 | Topic kept across follow-ups, small talk and Malay after the KAN-47 fix |
-| Sentiment handling | 10 / 12 | Confused and frustrated *questions* get calm, simple answers; emotional messages with no question get the fallback |
+| Sentiment handling | 10 / 12 (12 / 12 on retest) | Confused and frustrated *questions* get calm, simple answers; emotional messages with no question got the fallback, fixed on 29 Nov (SE3 and SE6 passed on retest) |
 | Task completion | 60.0% (80.0% on retest) | Single-fact tasks completed; a Malay task and a structured-list task did not. On the 29 Nov retest the list task (TC5) passed |
 | UX | Scenario passed; rating **4.59 / 5** | Highest: ease of use (5.00). Lowest: empathy (3.75) and flow (4.25), fixed on 29 Nov |
-| **Overall** | **25 / 32 = 78.1%** | Failures fall into three patterns: Malay-only wording (F2), emotional messages with no question (F3) and gaps in the knowledge base (F4) |
+| **Overall** | **25 / 32 = 78.1%** (87.5% on retest) | Failures fall into three patterns: Malay-only wording (F2), emotional messages with no question (F3) and gaps in the knowledge base (F4) |
 
 Off-topic messages (I2, I5, R6) were refused without calling OpenAI. When information was missing (R5, TC5), the chatbot said so instead of inventing an answer.
 
@@ -298,4 +298,4 @@ The pass rates above are from the 28 November runs, **before** the 29 November f
 
 **Still open:**
 - "hmm idk" still gets the fallback ([open_hmm_idk](screenshots/chatbot_test_evidence/open_hmm_idk.png)). It is a known gap, not fixed before submission.
-- F2 (Malay-only wording) and F4 (knowledge-base gaps) are unchanged. For example, the dataset has no zakat rows, so "terang pasal zakat" is correctly declined (now in Malay).
+- F2 (Malay-only wording) and F4 (knowledge-base gaps) are only partly fixed: I6, TC3 and R5 still fail or are partial. For example, the dataset has no zakat rows, so "terang pasal zakat" is correctly declined (now in Malay).
