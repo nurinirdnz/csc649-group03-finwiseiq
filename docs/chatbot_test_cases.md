@@ -127,44 +127,42 @@ Each reviewer used the running app for about 5 minutes, asking their own questio
 Four reviewers took part (28 November 2026):
 
 - **Two outside testers**, one representative each from two other CSC649 groups, through the Google Form "FinWiseIQ UX Peer Review"
-- **Two Group 03 members**: team member A rated before the 29 November fixes
+- **Two Group 03 members** submitted self-reported ratings. Team member A rated before the 29 November fixes. No independent record of the team ratings is available in the repository.
 
-| Criterion | Outside tester 1 | Outside tester 2 | Team member A | Team member B | Average |
-|---|---|---|---|---|---|
-| Ease of use | 5 | 5 | 5 | 5 | 5.00 |
-| Clarity of answers | 5 | 5 | 4 | 5 | 4.75 |
-| Tone and friendliness | 5 | 5 | 4 | 5 | 4.75 |
-| Empathy (feels understood and supported) | 3 | 5 | 3 | 4 | **3.75** |
-| Engagement | 5 | 5 | 4 | 5 | 4.75 |
-| Flow smoothness (natural conversation, follow-ups) | 5 | 5 | 2 | 5 | **4.25** |
-| User comfort | 5 | 5 | 4 | 5 | 4.75 |
-| Response speed | 5 | 5 | 5 | 4 | 4.75 |
-| Trust (sources shown, honest refusals) | 5 | 5 | 3 | 5 | 4.50 |
-| **Overall satisfaction** | 4 | 5 | not rated | 5 | 4.67 |
-| **Reviewer average** | 4.70 | 5.00 | 3.78 | 4.80 | **UX average: 4.59 / 5** |
+| Criterion | Outside ratings (unordered) | Team member A (self-reported) | Team member B (self-reported) | Combined average |
+|---|---|---|---|---|
+| Ease of use | 5, 5 | 5 | 5 | 5.00 |
+| Clarity of answers | 5, 5 | 4 | 5 | 4.75 |
+| Tone and friendliness | 5, 5 | 4 | 5 | 4.75 |
+| Empathy (feels understood and supported) | 3, 5 | 3 | 4 | **3.75** |
+| Engagement | 5, 5 | 4 | 5 | 4.75 |
+| Flow smoothness (natural conversation, follow-ups) | 5, 5 | 2 | 5 | **4.25** |
+| User comfort | 5, 5 | 4 | 5 | 4.75 |
+| Response speed | 5, 5 | 5 | 4 | 4.75 |
+| Trust (sources shown, honest refusals) | 5, 5 | 3 | 5 | 4.50 |
+| **Overall satisfaction** | 4, 5 | not rated | 5 | 4.67 |
+| **Average across available ratings** | **4.85 / 5** | 3.78 | 4.80 | **4.59 / 5** |
 
-**Evidence (outside testers):** the Google Form "FinWiseIQ UX Peer Review" results, 28 November 2026, before the 29 November fixes. They match the two outside-tester columns above: 5 on every criterion except empathy (3 and 5) and overall satisfaction (4 and 5).
+**Evidence (outside testers):** the Google Form "FinWiseIQ UX Peer Review" results, 28 November 2026, before the 29 November fixes. The charts show two ratings per criterion and support the outside average of 4.85 / 5. Ratings are listed as unordered pairs because the charts do not link ratings across questions to individual testers.
 
 <img src="screenshots/ux_review_outside_testers.png" alt="Google Form results of the UX peer review from two outside testers" width="700">
 
 **How to calculate:**
-- *Average* (last column) is the mean of each row.
-- *Reviewer average* is the mean of each column.
-- The **UX average** is the mean of all 39 filled-in scores: 179 ÷ 39 = **4.59 / 5**.
-- Outside testers only: 97 ÷ 20 = **4.85**. Team members only: 82 ÷ 19 = **4.32**.
+- Each combined criterion average uses the ratings available for that row. Team member A skipped overall satisfaction.
+- The verified outside average is 97 points across 20 ratings, or **4.85 / 5**.
+- The self-reported team average is 82 points across 19 ratings, or **4.32 / 5**.
+- The combined average is 179 points across 39 ratings, or **4.59 / 5**. It is not independently verified because it includes the self-reported team ratings.
 
-**Reviewers and comments:**
+**Reviewer comments:**
 
-- **Outside tester 1:** Aina Qistina binti Asqolani, SAND group (agreed to be named). No comment.
-- **Outside tester 2:** Student, Health and Wellness group (asked not to be named). No comment.
 - **Team member A:**
   - "Tak ingat apa yang kita tanya sebelum tu, macam follow-up question." (It doesn't remember the earlier question, for example in follow-ups.)
   - "Source list sometimes letak unrelated docs (e.g. tanya murabahah, tapi dia letak mudarabah)." (The source list sometimes shows unrelated documents.)
 - **Team member B:** "The interface is easy to navigate, but Malay follow-up responses could be improved."
 
-**What the ratings show:** ease of use scored highest (5.00). **Empathy (3.75)** and **flow (4.25)** scored lowest, matching the team comments about follow-ups and the earlier failed cases SE3 and SE6. These led to the fixes in [Improvements after the UX peer review](#improvements-after-the-ux-peer-review).
+**What the combined ratings show:** ease of use scored highest (5.00). **Empathy (3.75)** and **flow (4.25)** scored lowest, matching the team comments about follow-ups and the earlier failed cases SE3 and SE6. These led to the fixes in [Improvements after the UX peer review](#improvements-after-the-ux-peer-review).
 
-**Limitation:** two of the four reviewers are developers, so their scores may be biased. Outside and team scores are reported separately above so they can be compared. Only one person per outside group rated the app, so the sample is small.
+**Limitation:** two of the four reviewers are developers, so their scores may be biased. The verified outside result comes from a small sample of two testers.
 
 ---
 
