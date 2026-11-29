@@ -33,7 +33,9 @@ CSC649 – Special Topics in Computer Science · Group 03
 15. [Future Improvements](#15-future-improvements)
 16. [Team Members](#16-team-members)
 17. [References](#17-references)
-18. [Appendix A: Task Tracking (Jira)](#appendix-a-task-tracking-jira)
+18. [Demo](#18-demo)
+19. [GenAI Use](#19-genai-use)
+20. [Appendix A: Task Tracking (Jira)](#appendix-a-task-tracking-jira)
 
 ---
 
@@ -102,25 +104,25 @@ FinWiseIQ will **not**:
 
 ## 4. Key Features
 
-| Feature                                                                                           | Lecturer requirement                        | Where                                                 | Status                                                   |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------- |
-| Domain-specific chatbot for Islamic finance and Malaysian financial compliance                    | Unique domain per group                     | Whole project                                         | Implemented                                              |
-| Custom CSV knowledge dataset: **55** Q&A pairs in 5 categories, each with source and section         | Custom CSV dataset (≥ 30 pairs)             | `data/finwiseiq_dataset.csv`                          | Implemented                                              |
-| OpenAI API integration (official `openai` Python SDK, called only from the backend)               | LLM/API integration                         | `src/model.py`                                        | Implemented                                              |
-| Custom system prompt defining scope, tone and refusal rules                                       | Custom system prompt                        | `src/prompt.py`                                       | Implemented                                              |
-| Semantic search with Sentence Transformers (`all-MiniLM-L6-v2`) and cosine similarity             | Custom knowledge retrieval (RAG)            | `src/retrieval.py`                                    | Implemented                                              |
-| Retrieval of the top-k most relevant Q&A pairs (k = 3)                                            | Custom knowledge retrieval (RAG)            | `src/retrieval.py`                                    | Implemented                                              |
-| Injection of retrieved Q&A pairs into the LLM prompt                                              | Context injection                           | `src/pipeline.py`, `src/model.py`                     | Implemented                                              |
-| Gradio web interface (branded FinWiseIQ design, suggested questions, disclaimer footer)           | Frontend (Gradio/Flask/Tkinter)             | `app/finwiseiq_redesign.py`, `app/interface.py`       | Implemented                                              |
-| Evaluation table of test questions and expected answers                                           | Evaluation table                            | `tests/evaluation_questions.csv`, `docs/`             | Implemented                                              |
-| Out-of-scope handling: similarity threshold (0.45) plus refusal instructions in the system prompt | Supports the _Refusal_ evaluation dimension | `src/retrieval.py`, `src/prompt.py`                   | Implemented                                              |
-| Source-aware responses: each answer lists the source documents and sections used                  | Optional                                    | `src/pipeline.py`                                     | Implemented                                              |
-| Friendly error messages for empty input, API failures and timeouts (no raw errors or keys shown)  | Robustness                                  | `src/model.py`, `src/pipeline.py`, `app/interface.py` | Implemented                                              |
-| Automated tests run on every pull request (GitHub Actions)                                        | Quality                                     | `.github/workflows/tests.yml`                         | Implemented                                              |
-| Conversation memory: follow-ups such as "tell me more" or "terangkan lagi" reuse the last answered topic | Optional                         | `src/pipeline.py`                                     | Implemented (last 6 messages, rule-based)                |
-| Friendly small-talk replies ("oh ok", "hmm", "thanks", "bye") in English or Malay, matching the conversation language | Usability            | `src/pipeline.py`                                     | Implemented (fixed phrase lists)                         |
-| Out-of-scope message in Malay when the question contains common Malay words                       | Usability                                   | `src/pipeline.py`                                     | Implemented                                              |
-| Answering questions written in Malay                                                              | –                                           | `src/retrieval.py`, `src/prompt.py`                   | Partial: works when the key term is the same in both languages (e.g. "Apa itu takaful?"); Malay-only wording often fails retrieval (see [Section 14](#14-limitations)) |
+| Feature                                                                                                               | Lecturer requirement                        | Where                                                 | Status                                                                                                                                                                 |
+| --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Domain-specific chatbot for Islamic finance and Malaysian financial compliance                                        | Unique domain per group                     | Whole project                                         | Implemented                                                                                                                                                            |
+| Custom CSV knowledge dataset: **55** Q&A pairs in 5 categories, each with source and section                          | Custom CSV dataset (≥ 30 pairs)             | `data/finwiseiq_dataset.csv`                          | Implemented                                                                                                                                                            |
+| OpenAI API integration (official `openai` Python SDK, called only from the backend)                                   | LLM/API integration                         | `src/model.py`                                        | Implemented                                                                                                                                                            |
+| Custom system prompt defining scope, tone and refusal rules                                                           | Custom system prompt                        | `src/prompt.py`                                       | Implemented                                                                                                                                                            |
+| Semantic search with Sentence Transformers (`all-MiniLM-L6-v2`) and cosine similarity                                 | Custom knowledge retrieval (RAG)            | `src/retrieval.py`                                    | Implemented                                                                                                                                                            |
+| Retrieval of the top-k most relevant Q&A pairs (k = 3)                                                                | Custom knowledge retrieval (RAG)            | `src/retrieval.py`                                    | Implemented                                                                                                                                                            |
+| Injection of retrieved Q&A pairs into the LLM prompt                                                                  | Context injection                           | `src/pipeline.py`, `src/model.py`                     | Implemented                                                                                                                                                            |
+| Gradio web interface (branded FinWiseIQ design, suggested questions, disclaimer footer)                               | Frontend (Gradio/Flask/Tkinter)             | `app/finwiseiq_redesign.py`, `app/interface.py`       | Implemented                                                                                                                                                            |
+| Evaluation table of test questions and expected answers                                                               | Evaluation table                            | `tests/evaluation_questions.csv`, `docs/`             | Implemented                                                                                                                                                            |
+| Out-of-scope handling: similarity threshold (0.45) plus refusal instructions in the system prompt                     | Supports the _Refusal_ evaluation dimension | `src/retrieval.py`, `src/prompt.py`                   | Implemented                                                                                                                                                            |
+| Source-aware responses: each answer lists the source documents and sections used                                      | Optional                                    | `src/pipeline.py`                                     | Implemented                                                                                                                                                            |
+| Friendly error messages for empty input, API failures and timeouts (no raw errors or keys shown)                      | Robustness                                  | `src/model.py`, `src/pipeline.py`, `app/interface.py` | Implemented                                                                                                                                                            |
+| Automated tests run on every pull request (GitHub Actions)                                                            | Quality                                     | `.github/workflows/tests.yml`                         | Implemented                                                                                                                                                            |
+| Conversation memory: follow-ups such as "tell me more" or "terangkan lagi" reuse the last answered topic              | Optional                                    | `src/pipeline.py`                                     | Implemented (last 6 messages, rule-based)                                                                                                                              |
+| Friendly small-talk replies ("oh ok", "hmm", "thanks", "bye") in English or Malay, matching the conversation language | Usability                                   | `src/pipeline.py`                                     | Implemented (fixed phrase lists)                                                                                                                                       |
+| Out-of-scope message in Malay when the question contains common Malay words                                           | Usability                                   | `src/pipeline.py`                                     | Implemented                                                                                                                                                            |
+| Answering questions written in Malay                                                                                  | –                                           | `src/retrieval.py`, `src/prompt.py`                   | Partial: works when the key term is the same in both languages (e.g. "Apa itu takaful?"); Malay-only wording often fails retrieval (see [Section 14](#14-limitations)) |
 
 ---
 
@@ -136,7 +138,7 @@ Dependencies are listed in [requirements.txt](requirements.txt). The stack follo
 | PyTorch                                                                                          | Backend required by sentence-transformers                                     | Installed automatically as a dependency |
 | OpenAI API — official [`openai`](https://pypi.org/project/openai/) Python SDK (Chat Completions) | Generate answers from the retrieved context                                   | `src/model.py` (backend only)           |
 | python-dotenv                                                                                    | Load `OPENAI_API_KEY` and `OPENAI_MODEL` from a local `.env` file             | `src/model.py`                          |
-| Gradio                                                                                           | Web-based chat interface                                                      | `app/finwiseiq_redesign.py`                      |
+| Gradio                                                                                           | Web-based chat interface                                                      | `app/finwiseiq_redesign.py`             |
 | pytest                                                                                           | Automated tests                                                               | `tests/`                                |
 | GitHub Actions                                                                                   | Run the test suite on every pull request to `main`                            | `.github/workflows/tests.yml`           |
 | Git, GitHub and Jira                                                                             | Version control, pull requests and code review (GitHub); task tracking (Jira) | Collaboration                           |
@@ -181,19 +183,19 @@ flowchart TD
 
 ### Component responsibilities
 
-| #   | Component          | File                                  | Responsibility                                                                                                                                                                                                                                                |
-| --- | ------------------ | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | User               | –                                     | Asks a question in natural language.                                                                                                                                                                                                                          |
-| 2   | Frontend (Gradio)  | `app/finwiseiq_redesign.py`, `app/interface.py` | Displays responses and passes questions and chat history through `respond()` and `get_backend_answer()` to `process_question()`. Handles greetings locally and shows friendly errors. |
-| 3   | Query processing   | `app/finwiseiq_redesign.py`, `app/interface.py`, `src/pipeline.py` | Trims whitespace and rejects empty input with a short prompt to type a question, without calling the backend.                                                                                                                                                                                         |
-| 4   | Embedding model    | `src/retrieval.py`                    | Converts the user's question into a normalised vector using `all-MiniLM-L6-v2`.                                                                                                                                                                               |
-| 5   | Semantic retrieval | `src/retrieval.py`                    | `retrieve_context()` compares the query vector with the cached dataset question vectors and ranks them by cosine similarity.                                                                                                                                  |
-| 5a  | Relevance check    | `src/retrieval.py`, `src/pipeline.py` | Only matches scoring ≥ 0.45 are kept. If none are left, `process_question()` returns a fallback message without calling OpenAI.                                                                                                                               |
-| 6   | Retrieved context  | `src/pipeline.py`                     | `format_context()` turns the matches into numbered text blocks with question, answer and source.                                                                                                                                                              |
-| 7   | System prompt      | `src/prompt.py`                       | `SYSTEM_PROMPT`: role, five-category domain, answer only from context, refusal rules.                                                                                                                                                                         |
-| 8   | LLM/API            | `src/model.py`                        | `generate_answer()` sends the system prompt, context and question to the OpenAI Chat Completions API. Errors become a `GenerationError` with a safe message; logged errors have the API key redacted. The frontend never calls OpenAI and never sees the key. |
-| 9   | Generated answer   | `src/pipeline.py`                     | The answer plus a de-duplicated "Sources:" list (document and section).                                                                                                                                                                                       |
-| 10  | Response display   | `app/finwiseiq_redesign.py`           | The answer is shown in the chat interface.                                                                                                                                                                                                                    |
+| #   | Component          | File                                                               | Responsibility                                                                                                                                                                                                                                                |
+| --- | ------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | User               | –                                                                  | Asks a question in natural language.                                                                                                                                                                                                                          |
+| 2   | Frontend (Gradio)  | `app/finwiseiq_redesign.py`, `app/interface.py`                    | Displays responses and passes questions and chat history through `respond()` and `get_backend_answer()` to `process_question()`. Handles greetings locally and shows friendly errors.                                                                         |
+| 3   | Query processing   | `app/finwiseiq_redesign.py`, `app/interface.py`, `src/pipeline.py` | Trims whitespace and rejects empty input with a short prompt to type a question, without calling the backend.                                                                                                                                                 |
+| 4   | Embedding model    | `src/retrieval.py`                                                 | Converts the user's question into a normalised vector using `all-MiniLM-L6-v2`.                                                                                                                                                                               |
+| 5   | Semantic retrieval | `src/retrieval.py`                                                 | `retrieve_context()` compares the query vector with the cached dataset question vectors and ranks them by cosine similarity.                                                                                                                                  |
+| 5a  | Relevance check    | `src/retrieval.py`, `src/pipeline.py`                              | Only matches scoring ≥ 0.45 are kept. If none are left, `process_question()` returns a fallback message without calling OpenAI.                                                                                                                               |
+| 6   | Retrieved context  | `src/pipeline.py`                                                  | `format_context()` turns the matches into numbered text blocks with question, answer and source.                                                                                                                                                              |
+| 7   | System prompt      | `src/prompt.py`                                                    | `SYSTEM_PROMPT`: role, five-category domain, answer only from context, refusal rules.                                                                                                                                                                         |
+| 8   | LLM/API            | `src/model.py`                                                     | `generate_answer()` sends the system prompt, context and question to the OpenAI Chat Completions API. Errors become a `GenerationError` with a safe message; logged errors have the API key redacted. The frontend never calls OpenAI and never sees the key. |
+| 9   | Generated answer   | `src/pipeline.py`                                                  | The answer plus a de-duplicated "Sources:" list (document and section).                                                                                                                                                                                       |
+| 10  | Response display   | `app/finwiseiq_redesign.py`                                        | The answer is shown in the chat interface.                                                                                                                                                                                                                    |
 
 ---
 
@@ -217,22 +219,22 @@ Steps 1–6, 8 and 9 follow the lecturer's baseline example. Step 7 and the sour
 
 Not every message is a finance question. `process_question()` checks what kind of message it is first, and only real questions are searched and sent to OpenAI.
 
-| Message type | Example | What the chatbot does | Function |
-|---|---|---|---|
-| **Small talk** | "oh ok", "hmm", "thanks", "terima kasih", "bye" | Friendly reply. No search, no OpenAI call | `small_talk_reply()` |
-| **Surprise** | "oh really", "ye ke" | "Yes, really! 😊 Would you like me to explain further?" | `small_talk_reply()` |
-| **Feelings** *(added 29 Nov)* | "this bot is useless", "wow this is really helpful!!", "I'm so confused" | Apologises, thanks the user, or offers support. No OpenAI call | `emotion_reply()` |
-| **Follow-up** | "tell me more", "then?", "pastu?", "How is it different from ijarah?", "How is the profit calculated?" | Searches together with the **previous question**, and sends the last 6 messages to OpenAI | `needs_earlier_topic()` |
-| **New question** | "What is ijarah?" | Searched and sent on its own, without the earlier chat | `retrieve_context()` |
-| **Off-topic** | "How do I cook nasi lemak?" | "Sorry, I can only answer questions about…". No OpenAI call | `FALLBACK_MESSAGE` (English) or `FALLBACK_MESSAGE_MS` (Malay) |
+| Message type                  | Example                                                                                                | What the chatbot does                                                                     | Function                                                      |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| **Small talk**                | "oh ok", "hmm", "thanks", "terima kasih", "bye"                                                        | Friendly reply. No search, no OpenAI call                                                 | `small_talk_reply()`                                          |
+| **Surprise**                  | "oh really", "ye ke"                                                                                   | "Yes, really! 😊 Would you like me to explain further?"                                   | `small_talk_reply()`                                          |
+| **Feelings** _(added 29 Nov)_ | "this bot is useless", "wow this is really helpful!!", "I'm so confused"                               | Apologises, thanks the user, or offers support. No OpenAI call                            | `emotion_reply()`                                             |
+| **Follow-up**                 | "tell me more", "then?", "pastu?", "How is it different from ijarah?", "How is the profit calculated?" | Searches together with the **previous question**, and sends the last 6 messages to OpenAI | `needs_earlier_topic()`                                       |
+| **New question**              | "What is ijarah?"                                                                                      | Searched and sent on its own, without the earlier chat                                    | `retrieve_context()`                                          |
+| **Off-topic**                 | "How do I cook nasi lemak?"                                                                            | "Sorry, I can only answer questions about…". No OpenAI call                               | `FALLBACK_MESSAGE` (English) or `FALLBACK_MESSAGE_MS` (Malay) |
 
 Extra rules:
 
 - **Language.** Small talk and the off-topic message are in Malay if the user writes in Malay ("terang pasal…", "nak", "mcm") **or** the chatbot's last answer was in Malay. Otherwise they are in English.
 - **Topic.** The "previous question" is the last question that got a real answer with sources, so "hmm", "thanks" or a refused question never replaces it.
-- **Matching sources** *(added 29 Nov)*. The search model thinks look-alike names such as **murabahah** and **mudarabah** are similar. If the question names a contract, only sources about that contract are kept (`keep_matching_sources()`).
-- **Search again by term** *(added 29 Nov)*. "kalau camtu, pasal riba" scores too low because of the extra words, so if nothing is found the chatbot searches again with "What is riba?".
-- **Empathy in answers** *(added 29 Nov)*. For real questions such as "I'm worried my financing isn't halal…", the system prompt asks the model to start with one short, kind sentence ("That's a common concern."), then answer.
+- **Matching sources** _(added 29 Nov)_. The search model thinks look-alike names such as **murabahah** and **mudarabah** are similar. If the question names a contract, only sources about that contract are kept (`keep_matching_sources()`).
+- **Search again by term** _(added 29 Nov)_. "kalau camtu, pasal riba" scores too low because of the extra words, so if nothing is found the chatbot searches again with "What is riba?".
+- **Empathy in answers** _(added 29 Nov)_. For real questions such as "I'm worried my financing isn't halal…", the system prompt asks the model to start with one short, kind sentence ("That's a common concern."), then answer.
 
 The memory exists only inside the open chat. Nothing is saved after the page is closed or **Clear** is pressed.
 
@@ -240,19 +242,19 @@ These behaviours were checked on 25 November 2026 with real retrieval and OpenAI
 
 ### Function contract
 
-| Function                             | File               | Input                            | Output                                                                                                                                                      |
-| ------------------------------------ | ------------------ | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `retrieve_context(question)`         | `src/retrieval.py` | question text                    | list of up to 3 dicts (`id`, `category`, `question`, `answer`, `source`, `source_section`, `score`), best first; empty list if nothing passes the threshold |
-| `generate_answer(question, context)` | `src/model.py`     | question text, formatted context | answer text; raises `GenerationError` (safe message) on API failure, `ValueError` on empty input                                                            |
-| `process_question(question, history=None)` | `src/pipeline.py`  | question text, optional chat history | always returns text (small-talk reply, answer with sources, fallback, or error message); never raises                                              |
+| Function                                   | File               | Input                                | Output                                                                                                                                                      |
+| ------------------------------------------ | ------------------ | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `retrieve_context(question)`               | `src/retrieval.py` | question text                        | list of up to 3 dicts (`id`, `category`, `question`, `answer`, `source`, `source_section`, `score`), best first; empty list if nothing passes the threshold |
+| `generate_answer(question, context)`       | `src/model.py`     | question text, formatted context     | answer text; raises `GenerationError` (safe message) on API failure, `ValueError` on empty input                                                            |
+| `process_question(question, history=None)` | `src/pipeline.py`  | question text, optional chat history | always returns text (small-talk reply, answer with sources, fallback, or error message); never raises                                                       |
 
 ### Relevance threshold and refusal
 
 Top-k retrieval **always** returns k results, even when none of them is related to the question. A similarity threshold is therefore used:
 
-| Best similarity score | Behaviour                                                                                                                                                                                                                                              |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| At or above 0.45      | Keep matches ≥ 0.45, inject them as context and call the LLM.                                                                                                                                                                                          |
+| Best similarity score | Behaviour                                                                                                                                                                                                                                                                                                                               |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| At or above 0.45      | Keep matches ≥ 0.45, inject them as context and call the LLM.                                                                                                                                                                                                                                                                           |
 | Below 0.45            | Do not call the LLM. Return: _"Sorry, I can only answer questions about Islamic finance and Malaysian financial compliance (AML/CFT, KYC/CDD and regulation), and I could not find relevant information for that question. Please try rephrasing it."_ If the question contains common Malay words, the same message is shown in Malay. |
 
 **How 0.45 was chosen** (16 November 2026, details in [docs/retrieval_evaluation.md](docs/retrieval_evaluation.md)): clear off-topic test questions (weather, recipe, stock tip) scored at most **0.388**, while the lowest correct in-scope match (AML-006) scored **0.495**. A threshold of 0.5 would have dropped that valid match, so 0.45 was chosen between the two groups. After the KAN-38 dataset update (24 November 2026) the highest score among the clearly off-topic questions (T16–T18) rose to **0.409** (the recipe question against the new sukuk row), which is still below 0.45, so the threshold was kept. The two in-domain-sounding out-of-scope questions (T19 at 0.630, T20 at 0.561) pass the threshold and are refused by the system prompt instead.
@@ -504,13 +506,13 @@ csc649-group03-finwiseiq/
 
 The test suite has **148 tests** and runs without an API key. The tests mock OpenAI calls and backend calls where needed.
 
-| File                      | Tests | What is checked                                                                                                                                                     |
-| ------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tests/test_retrieval.py` | 5     | Dataset loads with all columns; a missing column raises an error; relevant questions return sorted matches; off-topic and empty questions return nothing            |
-| `tests/test_model.py`     | 15    | Context-grounded generation; input validation; timeout, authentication, rate-limit, connection and other API errors; key redaction in logs; empty responses; Malay queries and refusals |
-| `tests/test_pipeline.py`  | 72    | Input validation, retrieval and citations, off-topic fallback, API error handling, follow-up retrieval (including detail and "keep going" follow-ups), topic kept after small talk, small-talk and surprise replies in English and Malay, empathy replies, look-alike sources dropped, a second search by term name ("pasal riba"), Malay/English off-topic fallback, and history limits |
-| `tests/test_interface.py` | 13    | Input validation, response display, Gradio history forwarding, local greetings, backend exceptions, and invalid replies |
-| `tests/test_finwiseiq_redesign.py` | 43 | Branded UI response rendering, question shown while the answer loads, welcome message, local greetings (including "yoo hello" and "hiii"), full-width page, repeated blank-input handling, Clear, suggested questions, assets, mobile layout, and reduced motion |
+| File                               | Tests | What is checked                                                                                                                                                                                                                                                                                                                                                                          |
+| ---------------------------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/test_retrieval.py`          | 5     | Dataset loads with all columns; a missing column raises an error; relevant questions return sorted matches; off-topic and empty questions return nothing                                                                                                                                                                                                                                 |
+| `tests/test_model.py`              | 15    | Context-grounded generation; input validation; timeout, authentication, rate-limit, connection and other API errors; key redaction in logs; empty responses; Malay queries and refusals                                                                                                                                                                                                  |
+| `tests/test_pipeline.py`           | 72    | Input validation, retrieval and citations, off-topic fallback, API error handling, follow-up retrieval (including detail and "keep going" follow-ups), topic kept after small talk, small-talk and surprise replies in English and Malay, empathy replies, look-alike sources dropped, a second search by term name ("pasal riba"), Malay/English off-topic fallback, and history limits |
+| `tests/test_interface.py`          | 13    | Input validation, response display, Gradio history forwarding, local greetings, backend exceptions, and invalid replies                                                                                                                                                                                                                                                                  |
+| `tests/test_finwiseiq_redesign.py` | 43    | Branded UI response rendering, question shown while the answer loads, welcome message, local greetings (including "yoo hello" and "hiii"), full-width page, repeated blank-input handling, Clear, suggested questions, assets, mobile layout, and reduced motion                                                                                                                         |
 
 Run them from the project folder.
 
@@ -572,13 +574,13 @@ The later frontend polish improved contrast, mobile spacing, and keyboard focus.
 
 **End-to-end evaluation** (24 November 2026, KAN-40, re-run after the KAN-38 dataset update, [docs/end_to_end_evaluation.md](docs/end_to_end_evaluation.md), reproduce with `python -m tests.evaluate_end_to_end`): all 20 test questions were run through the full pipeline with the real OpenAI API and judged on the five dimensions.
 
-| Dimension | Result |
-|---|---|
-| Retrieval: in-scope, correct row in top 3 | 15 / 15 (12 at rank 1) |
-| Correctness (in-scope) | 13 / 15 fully correct, 2 partial, 0 wrong |
-| Faithfulness (17 generated answers) | 17 / 17 |
-| Refusal (out-of-scope) | 5 / 5 (3 by the threshold, 2 by the system prompt) |
-| Usefulness | 20 / 20 |
+| Dimension                                 | Result                                             |
+| ----------------------------------------- | -------------------------------------------------- |
+| Retrieval: in-scope, correct row in top 3 | 15 / 15 (12 at rank 1)                             |
+| Correctness (in-scope)                    | 13 / 15 fully correct, 2 partial, 0 wrong          |
+| Faithfulness (17 generated answers)       | 17 / 17                                            |
+| Refusal (out-of-scope)                    | 5 / 5 (3 by the threshold, 2 by the system prompt) |
+| Usefulness                                | 20 / 20                                            |
 
 The two partial answers were T13 and T14. In both, the missing detail (the 2019 Federal Court ruling, added to REG-004 in KAN-38, and Malaysia's FATF membership) is in the retrieved row, but the model gave a short answer to a short question and left it out. Nothing was invented.
 
@@ -597,9 +599,9 @@ The two partial answers were T13 and T14. In both, the missing detail (the 2019 
   - F4 (missing knowledge-base rows) is partly resolved: TC5 passed on retest, but topics such as zakat have no rows.
 - **UX peer review:** average **4.59 / 5**, from two outside testers (from two other groups) and two team members.
 
-  | | Ease of use | Clarity | Tone | Empathy | Engagement | Flow | Comfort | Speed | Trust | Overall |
-  |---|---|---|---|---|---|---|---|---|---|---|
-  | Average | 5.00 | 4.75 | 4.75 | **3.75** | 4.75 | **4.25** | 4.75 | 4.75 | 4.50 | 4.67 |
+  |         | Ease of use | Clarity | Tone | Empathy  | Engagement | Flow     | Comfort | Speed | Trust | Overall |
+  | ------- | ----------- | ------- | ---- | -------- | ---------- | -------- | ------- | ----- | ----- | ------- |
+  | Average | 5.00        | 4.75    | 4.75 | **3.75** | 4.75       | **4.25** | 4.75    | 4.75  | 4.50  | 4.67    |
 
 - **Improvements after the review (29 Nov):** empathy and flow scored lowest, so 12 fixes were made: better follow-ups, empathy replies, look-alike sources removed, better Malay handling, more greetings and a full-width layout. Each fix has a before/after screenshot or an automated test. See [Improvements after the UX peer review](docs/chatbot_test_cases.md#improvements-after-the-ux-peer-review).
 
@@ -609,17 +611,17 @@ The two partial answers were T13 and T14. In both, the missing detail (the 2019 
 
 All four members contribute to this repository using their own GitHub accounts. The team follows the lecturer's collaboration rules:
 
-| Rule                            | How the team applied it                                                                                                                                              |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Individual accounts             | Every member commits from their own GitHub account.                                                                                                                  |
-| At least 10 meaningful commits  | Each commit makes one reviewable change, with a message that names the Jira task (e.g. `KAN-34: ...`) and describes what changed.                                    |
-| Commits spread over time        | Commits on `main` span several days from 12 November 2026 onwards.                                                                                                   |
+| Rule                            | How the team applied it                                                                                                                                                                                                                                                              |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Individual accounts             | Every member commits from their own GitHub account.                                                                                                                                                                                                                                  |
+| At least 10 meaningful commits  | Each commit makes one reviewable change, with a message that names the Jira task (e.g. `KAN-34: ...`) and describes what changed.                                                                                                                                                    |
+| Commits spread over time        | Commits on `main` span several days from 12 November 2026 onwards.                                                                                                                                                                                                                   |
 | Tasks tracked                   | Each task is a Jira issue in project **KAN**, grouped into five phase epics, with an assignee and a due date, moved across _To Do → In Progress → In Review → Done_. Jira was used in place of GitHub Issues; the full task list is in [Appendix A](#appendix-a-task-tracking-jira). |
-| Separate branches               | Work is done on feature branches (e.g. `feature/rag-retrieval`, `feature/openai-integration`, `feature/knowledge-dataset`), never directly on `main`.                |
-| Reviewed pull requests          | Branch protection on `main` requires at least one approving review and a passing `tests` check before merging.                                                       |
-| No force-pushing to `main`      | Protected by branch protection.                                                                                                                                      |
-| No secrets or model files       | API keys, `.env` files, PDFs and downloaded model files are excluded by `.gitignore` and never committed.                                                            |
-| `.gitignore` and `.env.example` | Both files are kept in the repository.                                                                                                                               |
+| Separate branches               | Work is done on feature branches (e.g. `feature/rag-retrieval`, `feature/openai-integration`, `feature/knowledge-dataset`), never directly on `main`.                                                                                                                                |
+| Reviewed pull requests          | Branch protection on `main` requires at least one approving review and a passing `tests` check before merging.                                                                                                                                                                       |
+| No force-pushing to `main`      | Protected by branch protection.                                                                                                                                                                                                                                                      |
+| No secrets or model files       | API keys, `.env` files, PDFs and downloaded model files are excluded by `.gitignore` and never committed.                                                                                                                                                                            |
+| `.gitignore` and `.env.example` | Both files are kept in the repository.                                                                                                                                                                                                                                               |
 
 ### Workflow used
 
@@ -690,7 +692,7 @@ git log --all --format="%ad  %an  %s" --date=short
 | **Nurin Irdina** (Team Leader) | [@nurinirdnz](https://github.com/nurinirdnz)           | Backend Developer — RAG & System Integration | Project planning, Jira and repository setup; system architecture; dataset loading, embeddings, top-3 semantic retrieval and threshold calibration (`src/retrieval.py`); retrieval evaluation; end-to-end pipeline (`src/pipeline.py`); Gradio–backend integration; CI workflow; pull request reviews |
 | **Nurisha Adilla**             | [@nurishaadilla](https://github.com/nurishaadilla)     | Backend Developer — OpenAI LLM Integration   | System prompt (`src/prompt.py`); OpenAI client and context-based answer generation with error handling (`src/model.py`); generation tests and live API testing                                                                                                                                       |
 | **Syafiqah Wahidah**           | [@syafiqahwahidah](https://github.com/syafiqahwahidah) | Domain Specialist / Knowledge Base Developer | Source research; 55-pair knowledge dataset (`data/finwiseiq_dataset.csv`); source registry; source checking and answer corrections                                                                                                                                                                   |
-| **Siti Nasyitah**              | [@nasyitahrohizat](https://github.com/nasyitahrohizat) | Frontend Developer — Gradio & Testing        | Gradio chat interface (`app/interface.py`) and branded redesign (`app/finwiseiq_redesign.py`); input validation and error messages; interface tests, frontend test results and usability testing (KAN-39)                                                                                                                                                                           |
+| **Siti Nasyitah**              | [@nasyitahrohizat](https://github.com/nasyitahrohizat) | Frontend Developer — Gradio & Testing        | Gradio chat interface (`app/interface.py`) and branded redesign (`app/finwiseiq_redesign.py`); input validation and error messages; interface tests, frontend test results and usability testing (KAN-39)                                                                                            |
 
 All members also take part in testing, code review and documentation.
 
@@ -702,25 +704,25 @@ All members also take part in testing, code review and documentation.
 
 The dataset is written from the following 17 sources. Full titles, dates and official links are in [docs/source_registry.md](docs/source_registry.md).
 
-| No  | Source                                                                                                 | Publisher                        | Used for      |
-| --- | ------------------------------------------------------------------------------------------------------ | -------------------------------- | ------------- |
-| S1  | Policy Document: AML/CFT/CPF and TFS for Financial Institutions (BNM/RH/PD 030-14), 5 Feb 2024         | Bank Negara Malaysia             | AML, KYC, REG |
-| S2  | Policy Document: Shariah Governance (BNM/RH/PD 028-100), 20 Sep 2019                                   | Bank Negara Malaysia             | IFF, REG      |
-| S3  | IFSB-31: Guiding Principles for Effective Supervision of Shariah Governance, Jul 2025                  | Islamic Financial Services Board | IFF           |
-| S4  | Policy Document: Murabahah (BNM/RH/STD 028-4), 23 Dec 2013                                             | Bank Negara Malaysia             | IFC           |
-| S5  | Policy Document: Tawarruq, 28 Dec 2018                                                                 | Bank Negara Malaysia             | IFC           |
-| S6  | Policy Document: Ijarah (BNM/RH/PD 028-2), 29 Jun 2018                                                 | Bank Negara Malaysia             | IFC           |
-| S7  | Policy Document: Musyarakah (BNM/RH/STD 028-7), 20 Apr 2015                                            | Bank Negara Malaysia             | IFC           |
-| S8  | Policy Document: Mudarabah (BNM/RH/STD 028-8), 20 Apr 2015                                             | Bank Negara Malaysia             | IFC           |
-| S9  | Central Bank of Malaysia Act 2009 (Act 701)                                                            | Parliament of Malaysia           | REG           |
-| S10 | Anti-Money Laundering, Anti-Terrorism Financing and Proceeds of Unlawful Activities Act 2001 (Act 613) | Parliament of Malaysia           | AML, REG      |
-| S11 | FATF Mutual Evaluation Report of Malaysia 2025, and Malaysia country page                              | Financial Action Task Force      | REG           |
-| S12 | Islamic Banking & Takaful (Malaysian Financial Sector page)                                            | Bank Negara Malaysia             | IFF           |
-| S13 | Islamic Financial Services Act 2013 (Act 759)                                                          | Parliament of Malaysia           | REG           |
-| S14 | Guidelines on Islamic Capital Market Products and Services (SC-GL/1-2022 (R2-2026))                    | Securities Commission Malaysia   | REG           |
-| S15 | Shariah Resolutions in Islamic Finance (Second Edition), Oct 2010                                      | Bank Negara Malaysia             | IFF           |
-| S16 | Money Laundering: Overview (accessed Nov 2026) | UNODC | AML |
-| S17 | Kunhibava & Yeo (2019), The Constitutionality of sections 56 and 57 of the CBA 2009: JRI Resources v Kuwait Finance House, JMCL 46(2) | Universiti Malaya (JMCL) | REG |
+| No  | Source                                                                                                                                | Publisher                        | Used for      |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ------------- |
+| S1  | Policy Document: AML/CFT/CPF and TFS for Financial Institutions (BNM/RH/PD 030-14), 5 Feb 2024                                        | Bank Negara Malaysia             | AML, KYC, REG |
+| S2  | Policy Document: Shariah Governance (BNM/RH/PD 028-100), 20 Sep 2019                                                                  | Bank Negara Malaysia             | IFF, REG      |
+| S3  | IFSB-31: Guiding Principles for Effective Supervision of Shariah Governance, Jul 2025                                                 | Islamic Financial Services Board | IFF           |
+| S4  | Policy Document: Murabahah (BNM/RH/STD 028-4), 23 Dec 2013                                                                            | Bank Negara Malaysia             | IFC           |
+| S5  | Policy Document: Tawarruq, 28 Dec 2018                                                                                                | Bank Negara Malaysia             | IFC           |
+| S6  | Policy Document: Ijarah (BNM/RH/PD 028-2), 29 Jun 2018                                                                                | Bank Negara Malaysia             | IFC           |
+| S7  | Policy Document: Musyarakah (BNM/RH/STD 028-7), 20 Apr 2015                                                                           | Bank Negara Malaysia             | IFC           |
+| S8  | Policy Document: Mudarabah (BNM/RH/STD 028-8), 20 Apr 2015                                                                            | Bank Negara Malaysia             | IFC           |
+| S9  | Central Bank of Malaysia Act 2009 (Act 701)                                                                                           | Parliament of Malaysia           | REG           |
+| S10 | Anti-Money Laundering, Anti-Terrorism Financing and Proceeds of Unlawful Activities Act 2001 (Act 613)                                | Parliament of Malaysia           | AML, REG      |
+| S11 | FATF Mutual Evaluation Report of Malaysia 2025, and Malaysia country page                                                             | Financial Action Task Force      | REG           |
+| S12 | Islamic Banking & Takaful (Malaysian Financial Sector page)                                                                           | Bank Negara Malaysia             | IFF           |
+| S13 | Islamic Financial Services Act 2013 (Act 759)                                                                                         | Parliament of Malaysia           | REG           |
+| S14 | Guidelines on Islamic Capital Market Products and Services (SC-GL/1-2022 (R2-2026))                                                   | Securities Commission Malaysia   | REG           |
+| S15 | Shariah Resolutions in Islamic Finance (Second Edition), Oct 2010                                                                     | Bank Negara Malaysia             | IFF           |
+| S16 | Money Laundering: Overview (accessed Nov 2026)                                                                                        | UNODC                            | AML           |
+| S17 | Kunhibava & Yeo (2019), The Constitutionality of sections 56 and 57 of the CBA 2009: JRI Resources v Kuwait Finance House, JMCL 46(2) | Universiti Malaya (JMCL)         | REG           |
 
 BNM policy documents are copyrighted by BNM. The dataset only paraphrases short points and cites the paragraph used.
 
@@ -734,86 +736,142 @@ BNM policy documents are copyrighted by BNM. The dataset only paraphrases short 
 
 ---
 
+## 18. Demo
+
+**Demo video (5:03):** [Watch the FinWiseIQ demo on Google Drive](https://drive.google.com/file/d/1D9-QOf7ENfYPydvR1-qoJJJ8yh2Jsr-C/view?usp=sharing)
+
+The video shows the running chatbot after the 29 November fixes. Each member recorded their own part:
+
+| Part                       | Shows                                                                                         |
+| -------------------------- | --------------------------------------------------------------------------------------------- |
+| Introduction               | The interface, suggested questions and the disclaimer                                         |
+| Answers with sources       | Finance questions answered from the dataset, with the BNM sources listed                      |
+| Follow-up questions        | "What is murabahah?" → "oh ok" → "How is the profit calculated?": the chatbot keeps the topic |
+| Malay and small talk       | Malay questions, greetings and friendly replies                                               |
+| Questions it cannot answer | Off-topic questions get a polite fallback; the chatbot does not invent answers                |
+| Results                    | Test results (28 / 32 = 87.5%) and the UX rating (4.59 / 5)                                   |
+
+### Screenshots
+
+| Home page                                   | Chat with suggested questions                              |
+| ------------------------------------------- | ---------------------------------------------------------- |
+| ![Home page](docs/screenshots/U01_home.png) | ![Chat welcome message](docs/screenshots/chat_welcome.png) |
+
+| Answer with sources                                     | Off-topic question                                           |
+| ------------------------------------------------------- | ------------------------------------------------------------ |
+| ![Murabahah answer](docs/screenshots/U02_murabahah.png) | ![Out-of-scope reply](docs/screenshots/U07_out_of_scope.png) |
+
+More screenshots, including before and after each fix, are in [docs/screenshots/chatbot_test_evidence/](docs/screenshots/chatbot_test_evidence/).
+
+---
+
+## 19. GenAI Use
+
+This project is at **Tahap 3 (Kolaborasi Hibrid, 31–60%)** of the FSKM GenAI guide. We used GenAI tools to help write code and text. Every member reviewed, tested and can explain the work they committed, and each change went through a pull request reviewed by a teammate.
+
+| Member           | Tool                     | What it was used for                                                                                                                                                             |
+| ---------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nurin Irdina     | Claude Code (Anthropic)  | Suggesting code changes for the follow-up, empathy and source-filtering fixes after the UX peer review; writing unit tests; checking the test cases; editing the README and docs |
+| Nurisha Adilla   | Google Gemini            | Refining the backend and the chatbot testing workflow: minor code adjustments, local environment troubleshooting, structuring chatbot test cases, and documentation             |
+| Syafiqah Wahidah | Claude (Anthropic)       | Clarifying financial terminology in the source PDFs, and cross-checking that the Q&A dataset answers were grounded in the source documents                                      |
+| Siti Nasyitah    | ChatGPT, OpenAI Codex    | Developing and improving the Gradio frontend: chat interface styling, mobile responsiveness, bilingual greeting replies, input validation, debugging, automated tests, and documentation |
+
+**What GenAI was not used for:**
+
+- The dataset answers were written by the team from the cited sources and checked against them ([docs/source_registry.md](docs/source_registry.md)).
+- Test results were measured by running the chatbot, not generated.
+- The UX ratings came from real reviewers.
+
+**How we checked GenAI output:** every suggested change was run against the automated tests (148 passing) and tested in the app before it was committed.
+
+The FSKM GenAI declaration was completed by each member: <https://kbg-pelajar-fskm.web.app>
+
+---
+
 ## Appendix A: Task Tracking (Jira)
 
-The team tracked all work in Jira (project **KAN**, *FinWiseIQ — CSC649 Group 03*) instead of GitHub Issues. Each task has an assignee and a due date and is grouped under one of five phase epics. Commit messages and pull requests name the Jira key (for example `KAN-34: ...`), so each task can be traced to its code changes.
+![Jira board with all tasks in Done](docs/screenshots/jira_board_done.png)
 
-**Summary (28 November 2026):** 5 epics and 40 tasks. 4 epics and 39 tasks are Done. KAN-43 (submission preparation) and its epic KAN-9 stay open until the project is submitted. One empty placeholder sub-task (KAN-3) is not listed.
+_The Jira board on 29 November 2026: every task is in Done._
+
+The team tracked all work in Jira (project **KAN**, _FinWiseIQ — CSC649 Group 03_) instead of GitHub Issues. Each task has an assignee and a due date and is grouped under one of five phase epics. Commit messages and pull requests name the Jira key (for example `KAN-34: ...`), so each task can be traced to its code changes.
+
+**Summary (29 November 2026):** 5 epics and 40 tasks. All 5 epics and all 40 tasks are Done. One empty placeholder sub-task (KAN-3) is not listed.
 
 ### Phase 1: Foundation and Project Setup (KAN-5, Done)
 
-| Key | Task | Assignee | Due | Status |
-|---|---|---|---|---|
-| KAN-4 | Finalise RAG architecture and project structure | Nurin Irdina | 12 Nov | Done |
-| KAN-10 | Finalise CSV dataset schema | Nurin Irdina | 12 Nov | Done |
-| KAN-11 | Agree on backend function contracts | Nurin Irdina | 12 Nov | Done |
-| KAN-12 | Agree on frontend integration requirements | Nurin Irdina | 12 Nov | Done |
-| KAN-13 | GitHub repository and collaboration setup | Nurin Irdina | 12 Nov | Done |
-| KAN-14 | Team kickoff and OpenAI API arrangement | Unassigned (team task) | 12 Nov | Done |
+| Key    | Task                                            | Assignee               | Due    | Status |
+| ------ | ----------------------------------------------- | ---------------------- | ------ | ------ |
+| KAN-4  | Finalise RAG architecture and project structure | Nurin Irdina           | 12 Nov | Done   |
+| KAN-10 | Finalise CSV dataset schema                     | Nurin Irdina           | 12 Nov | Done   |
+| KAN-11 | Agree on backend function contracts             | Nurin Irdina           | 12 Nov | Done   |
+| KAN-12 | Agree on frontend integration requirements      | Nurin Irdina           | 12 Nov | Done   |
+| KAN-13 | GitHub repository and collaboration setup       | Nurin Irdina           | 12 Nov | Done   |
+| KAN-14 | Team kickoff and OpenAI API arrangement         | Unassigned (team task) | 12 Nov | Done   |
 
 ### Phase 2: Parallel Development (KAN-6, Done)
 
-| Key | Task | Assignee | Due | Status |
-|---|---|---|---|---|
-| KAN-15 | Implement CSV dataset loading and preprocessing | Nurin Irdina | 13 Nov | Done |
-| KAN-16 | Implement Sentence Transformer embeddings | Nurin Irdina | 14 Nov | Done |
-| KAN-17 | Implement semantic similarity retrieval | Nurin Irdina | 15 Nov | Done |
-| KAN-18 | Implement relevance threshold and retrieval fallback | Nurin Irdina | 16 Nov | Done |
-| KAN-19 | Test RAG retrieval independently | Nurin Irdina | 17 Nov | Done |
-| KAN-20 | Configure OpenAI API and environment | Nurisha Adilla | 13 Nov | Done |
-| KAN-21 | Develop custom system prompt | Nurisha Adilla | 14 Nov | Done |
-| KAN-22 | Implement context-based OpenAI answer generation | Nurisha Adilla | 15 Nov | Done |
-| KAN-23 | Implement API error handling and response validation | Nurisha Adilla | 16 Nov | Done |
-| KAN-24 | Test OpenAI generation independently | Nurisha Adilla | 17 Nov | Done |
-| KAN-25 | Establish authoritative financial sources | Syafiqah Wahidah | 13 Nov | Done |
-| KAN-26 | Develop Islamic finance Q&A dataset | Syafiqah Wahidah | 14 Nov | Done |
-| KAN-27 | Develop AML/CFT and KYC/CDD Q&A dataset | Syafiqah Wahidah | 15 Nov | Done |
-| KAN-28 | Develop Malaysian regulatory framework Q&A dataset | Syafiqah Wahidah | 16 Nov | Done |
-| KAN-29 | Validate and finalise knowledge dataset | Syafiqah Wahidah | 17 Nov | Done |
-| KAN-30 | Set up Gradio application | Siti Nasyitah | 13 Nov | Done |
-| KAN-31 | Implement chat input and response display | Siti Nasyitah | 14 Nov | Done |
-| KAN-32 | Implement loading and error states | Siti Nasyitah | 15 Nov | Done |
-| KAN-33 | Test frontend using mock responses | Siti Nasyitah | 17 Nov | Done |
+| Key    | Task                                                 | Assignee         | Due    | Status |
+| ------ | ---------------------------------------------------- | ---------------- | ------ | ------ |
+| KAN-15 | Implement CSV dataset loading and preprocessing      | Nurin Irdina     | 13 Nov | Done   |
+| KAN-16 | Implement Sentence Transformer embeddings            | Nurin Irdina     | 14 Nov | Done   |
+| KAN-17 | Implement semantic similarity retrieval              | Nurin Irdina     | 15 Nov | Done   |
+| KAN-18 | Implement relevance threshold and retrieval fallback | Nurin Irdina     | 16 Nov | Done   |
+| KAN-19 | Test RAG retrieval independently                     | Nurin Irdina     | 17 Nov | Done   |
+| KAN-20 | Configure OpenAI API and environment                 | Nurisha Adilla   | 13 Nov | Done   |
+| KAN-21 | Develop custom system prompt                         | Nurisha Adilla   | 14 Nov | Done   |
+| KAN-22 | Implement context-based OpenAI answer generation     | Nurisha Adilla   | 15 Nov | Done   |
+| KAN-23 | Implement API error handling and response validation | Nurisha Adilla   | 16 Nov | Done   |
+| KAN-24 | Test OpenAI generation independently                 | Nurisha Adilla   | 17 Nov | Done   |
+| KAN-25 | Establish authoritative financial sources            | Syafiqah Wahidah | 13 Nov | Done   |
+| KAN-26 | Develop Islamic finance Q&A dataset                  | Syafiqah Wahidah | 14 Nov | Done   |
+| KAN-27 | Develop AML/CFT and KYC/CDD Q&A dataset              | Syafiqah Wahidah | 15 Nov | Done   |
+| KAN-28 | Develop Malaysian regulatory framework Q&A dataset   | Syafiqah Wahidah | 16 Nov | Done   |
+| KAN-29 | Validate and finalise knowledge dataset              | Syafiqah Wahidah | 17 Nov | Done   |
+| KAN-30 | Set up Gradio application                            | Siti Nasyitah    | 13 Nov | Done   |
+| KAN-31 | Implement chat input and response display            | Siti Nasyitah    | 14 Nov | Done   |
+| KAN-32 | Implement loading and error states                   | Siti Nasyitah    | 15 Nov | Done   |
+| KAN-33 | Test frontend using mock responses                   | Siti Nasyitah    | 17 Nov | Done   |
 
 ### Phase 3: Integration (KAN-7, Done)
 
-| Key | Task | Assignee | Due | Status |
-|---|---|---|---|---|
-| KAN-34 | Integrate RAG retrieval with OpenAI generation | Nurin Irdina | 18 Nov | Done |
-| KAN-35 | Integrate Gradio with the backend | Nurin Irdina | 19 Nov | Done |
+| Key    | Task                                           | Assignee     | Due    | Status |
+| ------ | ---------------------------------------------- | ------------ | ------ | ------ |
+| KAN-34 | Integrate RAG retrieval with OpenAI generation | Nurin Irdina | 18 Nov | Done   |
+| KAN-35 | Integrate Gradio with the backend              | Nurin Irdina | 19 Nov | Done   |
 
 ### Phase 4: Testing and Evaluation (KAN-8, Done)
 
-| Key | Task | Assignee | Due | Status |
-|---|---|---|---|---|
-| KAN-36 | Evaluate RAG retrieval quality | Nurin Irdina | 20 Nov | Done |
-| KAN-37 | Evaluate OpenAI answer quality | Nurisha Adilla | 20 Nov | Done |
-| KAN-38 | Test dataset accuracy and source traceability | Syafiqah Wahidah | 20 Nov | Done |
-| KAN-39 | Test Gradio usability | Siti Nasyitah | 20 Nov | Done |
-| KAN-40 | Run full end-to-end testing | Nurin Irdina | 21 Nov | Done |
+| Key    | Task                                          | Assignee         | Due    | Status |
+| ------ | --------------------------------------------- | ---------------- | ------ | ------ |
+| KAN-36 | Evaluate RAG retrieval quality                | Nurin Irdina     | 20 Nov | Done   |
+| KAN-37 | Evaluate OpenAI answer quality                | Nurisha Adilla   | 20 Nov | Done   |
+| KAN-38 | Test dataset accuracy and source traceability | Syafiqah Wahidah | 20 Nov | Done   |
+| KAN-39 | Test Gradio usability                         | Siti Nasyitah    | 20 Nov | Done   |
+| KAN-40 | Run full end-to-end testing                   | Nurin Irdina     | 21 Nov | Done   |
 
-### Phase 5: Finalisation (KAN-9, open until submission)
+### Phase 5: Finalisation (KAN-9, Done)
 
-| Key | Task | Assignee | Due | Status |
-|---|---|---|---|---|
-| KAN-41 | Finalise README and technical documentation | Nurin Irdina | 22 Nov | Done |
-| KAN-42 | Final security and repository review | Nurin Irdina | 22 Nov | Done |
-| KAN-43 | Final project review and submission preparation (includes the Week 9 chatbot test cases) | Nurin Irdina | 29 Nov | In Progress |
-| KAN-44 | Remove old plain Gradio interface | Nurin Irdina | 25 Nov | Done |
-| KAN-45 | UI polish: greeting, loading message, contrast and mobile spacing | Siti Nasyitah | 27 Nov | Done |
-| KAN-46 | System prompt improvements: reply language, wording and key facts | Nurisha Adilla | 27 Nov | Done |
-| KAN-47 | Add conversation memory for follow-up questions in the pipeline | Nurin Irdina | 26 Nov | Done |
-| KAN-48 | Add unit test for the Malay out-of-scope message (KAN-47 follow-up) | Nurisha Adilla | 28 Nov | Done |
+| Key    | Task                                                                                     | Assignee       | Due    | Status      |
+| ------ | ---------------------------------------------------------------------------------------- | -------------- | ------ | ----------- |
+| KAN-41 | Finalise README and technical documentation                                              | Nurin Irdina   | 22 Nov | Done        |
+| KAN-42 | Final security and repository review                                                     | Nurin Irdina   | 22 Nov | Done        |
+| KAN-43 | Final project review and submission preparation (includes the Week 9 chatbot test cases) | Nurin Irdina   | 29 Nov | Done |
+| KAN-44 | Remove old plain Gradio interface                                                        | Nurin Irdina   | 25 Nov | Done        |
+| KAN-45 | UI polish: greeting, loading message, contrast and mobile spacing                        | Siti Nasyitah  | 27 Nov | Done        |
+| KAN-46 | System prompt improvements: reply language, wording and key facts                        | Nurisha Adilla | 27 Nov | Done        |
+| KAN-47 | Add conversation memory for follow-up questions in the pipeline                          | Nurin Irdina   | 26 Nov | Done        |
+| KAN-48 | Add unit test for the Malay out-of-scope message (KAN-47 follow-up)                      | Nurisha Adilla | 28 Nov | Done        |
 
 ### Tasks per member
 
-| Member | Tasks assigned |
-|---|---|
-| Nurin Irdina | 19 |
-| Nurisha Adilla | 8 |
-| Syafiqah Wahidah | 6 |
-| Siti Nasyitah | 6 |
-| Unassigned (team task) | 1 (KAN-14) |
+| Member                 | Tasks assigned |
+| ---------------------- | -------------- |
+| Nurin Irdina           | 19             |
+| Nurisha Adilla         | 8              |
+| Syafiqah Wahidah       | 6              |
+| Siti Nasyitah          | 6              |
+| Unassigned (team task) | 1 (KAN-14)     |
 
 The task count shows planned ownership, not effort: the commit history and pull requests on GitHub show each member's actual contributions.
 
